@@ -5,24 +5,150 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel de Administración - Vehículos</title>
   <style>
-    body {font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0;}
-    .container {max-width: 800px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px;}
-    header {display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;}
-    header h1 {margin: 0; font-size: 20px;}
-    header p {margin: 0; font-size: 12px; color: gray;}
-    nav {display: flex; gap: 10px; margin-bottom: 20px;}
-    nav button {padding: 8px 12px; border: none; border-radius: 6px; background: #eee; cursor: pointer;}
-    nav .active {background: #007bff; color: #fff;}
-    .search-bar {display: flex; gap: 10px; margin-bottom: 20px;}
-    .search-bar input {flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 6px;}
-    .search-bar button {padding: 8px 12px; border: none; border-radius: 6px; background: #eee; cursor: pointer;}
-    .vehicle {display: flex; justify-content: space-between; align-items: center; border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin-bottom: 10px;}
-    .info {font-size: 14px;}
-    .info strong {display: block;}
-    .status {padding: 4px 8px; border-radius: 12px; font-size: 12px; color: #fff;}
-    .activo {background: #28a745;}
-    .pendiente {background: #6c757d;}
-    .actions button {padding: 6px 10px; border: none; border-radius: 6px; background: #007bff; color: #fff; cursor: pointer; margin-left: 5px;}
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 12px;
+      color: gray;
+    }
+
+    header a {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #dc3545;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #eee;
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+
+    nav a.active {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .search-bar button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    .vehicle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .info {
+      font-size: 14px;
+    }
+
+    .info strong {
+      display: block;
+    }
+
+    .status {
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #fff;
+      margin-right: 10px;
+    }
+
+    .activo {
+      background: #28a745;
+    }
+
+    .pendiente {
+      background: #6c757d;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .actions a {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #17a2b8;
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      margin-left: 5px;
+    }
+
+    .actions button {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+      font-size: 12px;
+      margin-left: 5px;
+    }
   </style>
 </head>
 <body>
@@ -32,14 +158,14 @@
         <h1>Panel de Administración</h1>
         <p>Sistema de Gestión Parkeo's</p>
       </div>
-      <button>Cerrar Sesión</button>
+      <a href="/iniciodesesion">Cerrar Sesión</a>
     </header>
 
     <nav>
-      <button>Resumen</button>
-      <button>Usuarios</button>
-      <button class="active">Vehículos</button>
-      <a href="/mapaestacionamiento">Estacionamiento</abutton>
+      <a href="/panelderesumen">Resumen</a>
+      <a href="/panelderesumen">Usuarios</a>
+      <a href="/vehiculos" class="active">Vehículos</a>
+      <a href="/mapadeestacionamiento">Estacionamiento</a>
     </nav>
 
     <h2>Gestión de Vehículos</h2>
@@ -57,7 +183,7 @@
       </div>
       <div class="actions">
         <span class="status activo">activo</span>
-        <a href="/codigoqr">Ver QR</abutton>
+        <a href="/codigoqr">Ver QR</a>
         <button>Editar</button>
       </div>
     </div>
@@ -69,7 +195,7 @@
       </div>
       <div class="actions">
         <span class="status activo">activo</span>
-        <a href="/codigoqr">Ver QR</abutton>
+        <a href="/codigoqr">Ver QR</a>
         <button>Editar</button>
       </div>
     </div>
@@ -81,7 +207,7 @@
       </div>
       <div class="actions">
         <span class="status activo">activo</span>
-        <a href="/codigoqr">Ver QR</abutton>
+        <a href="/codigoqr">Ver QR</a>
         <button>Editar</button>
       </div>
     </div>
@@ -93,7 +219,7 @@
       </div>
       <div class="actions">
         <span class="status pendiente">pendiente</span>
-        <a href="/codigoqr">Ver QR</abutton>
+        <a href="/codigoqr">Ver QR</a>
         <button>Editar</button>
       </div>
     </div>

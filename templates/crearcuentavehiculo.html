@@ -4,13 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crear Cuenta - Vehículo</title>
-  <link rel="stylesheet" href="/home/zaid/Parkeos/static/css/crearcuentavehiculo.css">
+  <link rel="stylesheet" href="../static/css/crearcuentavehiculo.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    .back {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #2e00ff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back:hover {
+      background: #2200cc;
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Botón de atrás -->
-    <div class="back">← Atrás</div>
 
+  <!-- Botón de atrás fuera del card -->
+  <a href="/crearcuenta" class="back">← Atrás</a>
+
+  <div class="container">
     <!-- Card principal -->
     <div class="card">
       <h2>Crear Cuenta</h2>
@@ -50,7 +75,7 @@
         <label>Color</label>
         <input type="text" placeholder="">
 
-        <button type="submit" class="submit">Completar Registro</button>
+        <a href="/registroenviado" class="submit">Completar Registro</a>
       </form>
     </div>
   </div>

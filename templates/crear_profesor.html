@@ -1,12 +1,38 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"> 
-<title>Crear Cuenta</title>
-<link rel="icon" type="image/x-icon" href="imagenes/icono.png">
-<link rel="stylesheet" href="../static/css/crear_profesor.css">
+  <meta charset="UTF-8"> 
+  <title>Crear Cuenta</title>
+  <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
+  <link rel="stylesheet" href="../static/css/crear_profesor.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #2e00ff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Botón "Atrás" fuera del recuadro -->
+  <a href="/crearcuenta" class="back-btn">Atrás</a>
+
   <div class="Sesion"> 
     <form action="" class="formulario">
       <h1 class="titulo">Crear Cuenta</h1>
@@ -37,7 +63,10 @@
         <input type="password" id="password" class="input" placeholder="">
       </div>
 
-      <input type="submit" class="boton" value="Continuar">
+      <!-- Botón "Continuar" dentro del formulario -->
+      <div class="contenedor">
+        <a href="/crearcuentavehiculo" class="boton">Continuar</a>
+      </div>
     </form>
   </div>
 </body>
