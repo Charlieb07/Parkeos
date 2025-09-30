@@ -10,7 +10,7 @@
 </head>
 <body>
     <div class="reg-container">
-        <a href="#" class="back-link"><i class="fas fa-arrow-left"></i> Atrás</a>
+        <a href="/registro" class="back-link"><i class="fas fa-arrow-left"></i> Atrás</a>
         
         <div class="reg-box">
             <h4>Crear Cuenta</h4>
@@ -20,7 +20,7 @@
             <p class="pasos">Paso 1 de 3 - Tipo de Cuenta</p>
             <p1 class="instruccion">Selecciona tu rol:</p1>
             <div class="role-selection">
-                <a href="/templates/crear_estudiante.html"button type="button" class="role-option selected">
+                <a href="/crearestudiante"button type="button" class="role-option">
                     <div class="icon-text">
                         <i class="fas fa-user-graduate"></i>
                         <div class="text">
@@ -28,8 +28,8 @@
                             <p>Estudiante inscrito actualmente</p>
                         </div>
                     </div>
-                </abutton>
-                <abutton href="/static/css/crear_profesor.css" type="button" class="role-option">
+                </a>
+                <a button href="/crearprofesor" type="button" class="role-option">
                     <div class="icon-text">
                         <i class="fas fa-chalkboard-teacher"></i>
                         <div class="text">
@@ -37,8 +37,8 @@
                             <p>Miembro del profesorado</p>
                         </div>
                     </div>
-                </abutton>
-                <a href="mapaestacionamiento" type="button" class="role-option">
+                </a>
+                <a href="crear" type="button" class="role-option">
                     <div class="icon-text">
                         <i class="fas fa-car"></i>
                         <div class="text">
@@ -46,10 +46,9 @@
                             <p>Acceso temporal al estacionamiento</p>
                         </div>
                     </div>
-                </abutton>
+                </a>
             </div>
             
-            <button class="btn-send">Continuar</button>
         </div>
     </div>
 </body>
