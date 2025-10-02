@@ -20,3 +20,7 @@ Para visualizar en tiempo real tu pagina:
 python app.py
 
 git push origin nombre-de-la-rama
+
+Cronograma de actividades:
+https://docs.google.com/spreadsheets/d/1IvHZqNYwg1wTX57ZMJWUckWBgPMqwsTM/edit?usp=sharing&ouid=116829318687098602758&rtpof=true&sd=true
+
