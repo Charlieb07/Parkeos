@@ -26,6 +26,25 @@
       cursor: pointer;
       text-decoration: none;
     }
+
+    .boton {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #2e00ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .boton:hover {
+      background: #2200cc;
+    }
   </style>
 </head>
 <body>
@@ -34,38 +53,39 @@
   <a href="/crearcuenta" class="back-btn">Atrás</a>
 
   <div class="Sesion"> 
-    <form action="" class="formulario">
+    <!-- Aquí el formulario apunta a la ruta de Flask -->
+    <form action="{{ url_for('auth.crear_profesor') }}" method="POST" class="formulario">
       <h1 class="titulo">Crear Cuenta</h1>
       <p class="paso">Paso 2 de 3 - Información Personal</p>
       
       <div class="contenedor">
         <label for="nombre" class="label">Nombre</label>
-        <input type="text" id="nombre" class="input" placeholder="">
+        <input type="text" id="nombre" name="nombre" class="input" required>
       </div>
 
       <div class="contenedor">
         <label for="apellido" class="label">Apellido</label>
-        <input type="text" id="apellido" class="input" placeholder="">
+        <input type="text" id="apellido" name="apellido" class="input" required>
       </div>
 
       <div class="contenedor">
         <label for="correo" class="label">Correo Electrónico</label>
-        <input type="email" id="correo" class="input" placeholder="">
+        <input type="email" id="correo" name="correo" class="input" required>
       </div>
 
       <div class="contenedor">
         <label for="departamento" class="label">Departamento</label>
-        <input type="text" id="departamento" class="input" placeholder="">
+        <input type="text" id="departamento" name="departamento" class="input" required>
       </div>
 
       <div class="contenedor">
         <label for="password" class="label">Contraseña</label>
-        <input type="password" id="password" class="input" placeholder="">
+        <input type="password" id="password" name="password" class="input" required>
       </div>
 
-      <!-- Botón "Continuar" dentro del formulario -->
+      <!-- Botón submit en lugar de link -->
       <div class="contenedor">
-        <a href="/crearcuentavehiculo" class="boton">Continuar</a>
+        <button type="submit" class="boton">Continuar</button>
       </div>
     </form>
   </div>

@@ -1,4 +1,5 @@
-from database import db
+from db_config import db
+
 
 class Vehiculo(db.Model):
     __tablename__ = "vehiculos"

@@ -19,33 +19,49 @@
       <h4>Bienvenido de vuelta</h4>
       <p>Inicia sesión para gestionar tu estacionamiento</p>
 
-      <form action="#" method="POST">
-        <div class="us-roles">
-          <p>Soy un:</p>
-          <div class="role-options">
-            <a href="/crearestudiante" class="role-btn"><i class="fas fa-user-graduate"></i> Estudiante</a>
-            <a href="/crearprofesor" class="role-btn"><i class="fas fa-chalkboard-teacher"></i> Profesor</a>
-            <a href="/crear" class="role-btn"><i class="fas fa-user"></i> Visitante</a>
-            <a href="/administrador" class="role-btn"><i class="fas fa-user-shield"></i> Administrador</a>
-          </div>
-        </div>
+    <form action="{{ url_for('auth.login') }}" method="POST">
+  <div class="us-roles">
+    <p>Soy un:</p>
+    <div class="role-options">
+      <label class="role-btn">
+        <input type="radio" name="rol" value="alumno" required>
+        <i class="fas fa-user-graduate"></i> Estudiante
+      </label>
 
-        <div class="form-group">
-          <label for="email">Correo electrónico</label>
-          <input type="email" id="email" name="email" placeholder="Ingresa tu correo electrónico" required>
-        </div>
+      <label class="role-btn">
+        <input type="radio" name="rol" value="profesor">
+        <i class="fas fa-chalkboard-teacher"></i> Profesor
+      </label>
 
-        <div class="form-group">
-          <label for="password">Contraseña</label>
-          <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
-        </div>
+      <label class="role-btn">
+        <input type="radio" name="rol" value="visitante">
+        <i class="fas fa-user"></i> Visitante
+      </label>
 
-        <button type="submit" class="btn-send">Iniciar Sesión</button>
+      <label class="role-btn">
+        <input type="radio" name="rol" value="administrador">
+        <i class="fas fa-user-shield"></i> Administrador
+      </label>
+    </div>
+  </div>
 
-        <div class="register-link">
-          <p>¿No tienes cuenta? <a href="/registro">Registrarse</a></p>
-        </div>
-      </form>
+  <div class="form-group">
+    <label for="correo">Correo electrónico</label>
+    <input type="email" id="correo" name="correo" placeholder="Ingresa tu correo electrónico" required>
+  </div>
+
+  <div class="form-group">
+    <label for="contrasenia">Contraseña</label>
+    <input type="password" id="contrasenia" name="contrasenia" placeholder="Ingresa tu contraseña" required>
+  </div>
+
+  <button type="submit" class="btn-send">Iniciar Sesión</button>
+
+  <div class="register-link">
+    <p>¿No tienes cuenta? <a href="{{ url_for('auth.crear_cuenta') }}">Registrarse</a>
+  </div>
+</form>
+
     </div>
   </div>
 </body>
