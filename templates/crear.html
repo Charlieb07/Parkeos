@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Crear Cuenta</title>
+  <title>Crear Cuenta - Visitante</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
@@ -98,29 +98,28 @@
 </head>
 <body>
 
-  <!-- Enlace de Atrás (fuera del formulario) -->
   <a href="/crearcuenta" class="back-link">← Atrás</a>
 
-  <!-- Contenedor del formulario -->
   <div class="form-container">
     <h2>Crear Cuenta</h2>
     <div class="step-info">Paso 1 de 3 - Información Personal</div>
 
-    <!-- Barra de progreso -->
     <div class="progress-bar">
       <div class="progress"></div>
     </div>
 
-    <!-- Campos de formulario -->
-    <div class="form-group">
-      <input type="text" placeholder="Nombre" required>
-      <input type="text" placeholder="Apellido" required>
-    </div>
-    <input type="email" placeholder="Correo Electrónico" required>
-    <input type="tel" placeholder="Número de Teléfono" required>
-    <input type="password" placeholder="Contraseña" required>
+    <!-- ✅ Formulario corregido -->
+    <form action="{{ url_for('auth.crear_visitante') }}" method="POST">
+      <div class="form-group">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="text" name="apellido" placeholder="Apellido" required>
+      </div>
+      <input type="email" name="correo" placeholder="Correo Electrónico" required>
+      <input type="tel" name="telefono" placeholder="Número de Teléfono" required>
+      <input type="password" name="password" placeholder="Contraseña" required>
 
-    <a href="/crearcuentavehiculo" class="btn">Continuar</a>
+      <button type="submit" class="btn">Continuar</button>
+    </form>
   </div>
 
 </body>

@@ -1,20 +1,44 @@
 from flask import Flask, render_template, session, redirect, url_for
-from database import init_db, db
-from routes.auth import auth
+from db_config import db
+from flask_migrate import Migrate
+  # Solo importa db aquí
 
-app = Flask(__name__)
-app.secret_key = "supersecreto"
-init_db(app)
+def create_app():
+    app = Flask(__name__)
+    app.secret_key = "supersecreto"
 
-# Registrar rutas
-app.register_blueprint(auth)
+    # Configuración de la base de datos PostgreSQL
+    app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://admin:654321@localhost/parkeos"
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-# Ruta de inicio 
-@app.route("/")
-def index():
-    if "usuario_id" not in session:
-        return redirect(url_for("auth.login"))  # Si no hay sesión, manda al login
-    return render_template("index.html", usuario=session.get("usuario_nombre"))
+    # Inicializa SQLAlchemy con la app
+    db.init_app(app)
+    migrate = Migrate(app, db)
 
+    # Importa modelos DESPUÉS de inicializar db (para evitar el ciclo)
+    with app.app_context():
+        from models.registro import Registro
+        from models.historial import HistorialAcceso
+        from models.parking import EspacioEstacionamiento
+        from models.user import Usuario
+        from models.vehiculo import Vehiculo  # Esto asegura que las tablas se registren
+
+    # Importa Blueprints después de que db y modelos están listos
+    from routes.auth import auth
+    app.register_blueprint(auth)
+
+    @app.route("/inicio_de_sesion")
+    def index():
+        if "usuario_id" not in session:
+            return redirect(url_for("auth.login"))
+        return render_template("index.html", usuario=session.get("usuario_nombre"))
+
+    return app
+
+# Punto de entrada
 if __name__ == "__main__":
+    app = create_app()
+    with app.app_context():
+        db.create_all()  # Crea tablas si no existen
     app.run(debug=True)
+ 

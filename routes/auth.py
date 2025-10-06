@@ -1,54 +1,202 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
-from database import db
+from werkzeug.security import generate_password_hash, check_password_hash
+from sqlalchemy.exc import IntegrityError
+from db_config import db
 from models.user import Usuario
+from models.vehiculo import Vehiculo
 
 auth = Blueprint("auth", __name__)
 
-# Registro
-@auth.route("/registro", methods=["GET", "POST"])
-def registro():
+# ----------------- SELECCIÓN DE ROL -----------------
+@auth.route("/crear_cuenta", methods=["GET"])
+def crear_cuenta():
+    return render_template("crear_cuenta.html")
+
+@auth.route("/select_role", methods=["POST"])
+def select_role():
+    rol = request.form["rol"]
+    session["registro_rol"] = rol  # Guardamos el rol en sesión
+
+    if rol == "alumno":
+        return render_template("crear_estudiante.html")
+    elif rol == "profesor":
+        return render_template("crear_profesor.html")
+    elif rol == "visitante":
+        return render_template("crear.html")
+    else:
+        flash("Rol no válido.", "danger")
+        return redirect(url_for("auth.crear_cuenta"))
+
+# ----------------- ESTUDIANTE -----------------
+@auth.route("/crear_estudiante", methods=["GET", "POST"])
+def crear_estudiante():
     if request.method == "POST":
         nombre = request.form["nombre"]
+        apellido = request.form["apellido"]
+        email = request.form["email"]
+        matricula = int(request.form["matricula"])
+        password = request.form["password"]
+
+        session["registro"] = {
+            "rol": "alumno",
+            "nombre": f"{nombre} {apellido}",
+            "email": email,
+            "matricula": matricula,
+            "password": password,
+        }
+        return redirect(url_for("auth.crear_cuenta_vehiculo"))
+
+    return render_template("crear_estudiante.html")
+
+# ----------------- PROFESOR -----------------
+@auth.route("/crear_profesor", methods=["GET", "POST"])
+def crear_profesor():
+    if request.method == "POST":
+        nombre = request.form["nombre"]
+        apellido = request.form["apellido"]
         correo = request.form["correo"]
-        contrasenia = request.form["contrasenia"]
-        telefono = request.form.get("telefono", "")
-        rol = request.form.get("rol", "alumno")
+        departamento = request.form["departamento"]
+        password = request.form["password"]
 
-        nuevo_usuario = Usuario(
-            nombre=nombre,
-            correo=correo,
-            contrasenia=contrasenia,  
-            telefono=telefono,
-            rol=rol
-        )
-        db.session.add(nuevo_usuario)
-        db.session.commit()
-        flash("Usuario registrado correctamente", "success")
-        return redirect(url_for("auth.login"))
+        session["registro"] = {
+            "rol": "profesor",
+            "nombre": f"{nombre} {apellido}",
+            "email": correo,
+            "departamento": departamento,
+            "password": password,
+        }
+        return redirect(url_for("auth.crear_cuenta_vehiculo"))
 
-    return render_template("registro.html")
+    return render_template("crear_profesor.html")
 
-# Login
+# ----------------- VISITANTE -----------------
+@auth.route("/crear_visitante", methods=["GET", "POST"])
+def crear_visitante():
+    if request.method == "POST":
+        nombre = request.form["nombre"]
+        apellido = request.form["apellido"]
+        correo = request.form["correo"]
+        telefono = request.form["telefono"]
+        password = request.form["password"]
+
+        session["registro"] = {
+            "rol": "visitante",
+            "nombre": f"{nombre} {apellido}",
+            "email": correo,
+            "telefono": telefono,
+            "password": password,
+        }
+        return redirect(url_for("auth.crear_cuenta_vehiculo"))
+
+    return render_template("crear.html")
+
+# ----------------- VEHÍCULO (PASO FINAL) -----------------
+@auth.route("/crearcuentavehiculo", methods=["GET", "POST"])
+def crear_cuenta_vehiculo():
+    if request.method == "POST":
+        tipo = request.form.get("tipo")
+        marca = request.form.get("marca")
+        modelo = request.form.get("modelo")
+        anio = request.form.get("anio")
+        placa = request.form.get("placa")
+        color = request.form.get("color")
+
+        datos = session.get("registro")
+        if not datos:
+            flash("Error: sesión expirada. Intenta nuevamente.", "danger")
+            return redirect(url_for("auth.crear_cuenta"))
+
+        # Verificar si el correo ya existe antes de insertar
+        existente = Usuario.query.filter_by(correo=datos["email"]).first()
+        if existente:
+            flash("Ese correo ya está registrado. Intenta iniciar sesión o usa otro correo.", "warning")
+            return redirect(url_for("auth.crear_cuenta"))
+
+        try:
+            # Crear nuevo usuario
+            nuevo_usuario = Usuario(
+                nombre=datos["nombre"],
+                correo=datos["email"],
+                contrasenia=generate_password_hash(datos["password"]),
+                telefono=datos.get("telefono"),
+                rol=datos["rol"],
+                matricula=datos.get("matricula"),
+                pago_activo=False
+            )
+            db.session.add(nuevo_usuario)
+            db.session.commit()  # Guardar para obtener id_usuario
+
+            # Crear vehículo relacionado
+            vehiculo = Vehiculo(
+                id_usuario=nuevo_usuario.id_usuario,
+                tipo_vehiculo=tipo,
+                placa=placa,
+                marca=marca,
+                modelo=modelo,
+                color=color,
+                anio=int(anio)
+            )
+            db.session.add(vehiculo)
+            db.session.commit()
+
+            session.pop("registro", None)
+            return redirect(url_for("auth.registro_enviado"))
+
+        except IntegrityError:
+            db.session.rollback()
+            flash("El correo ya está en uso. Usa otro o inicia sesión.", "danger")
+            return redirect(url_for("auth.crear_cuenta"))
+
+    return render_template("crearcuentavehiculo.html")
+
+# ----------------- LOGIN -----------------
 @auth.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        correo = request.form["correo"]
-        contrasenia = request.form["contrasenia"]
+        correo = request.form.get("correo")
+        contrasenia = request.form.get("contrasenia")
+        rol = request.form.get("rol")
 
-        user = Usuario.query.filter_by(correo=correo, contrasenia=contrasenia).first()
+        # Validar que haya rol seleccionado
+        if not rol:
+            flash("Por favor, selecciona un rol antes de iniciar sesión.", "warning")
+            return redirect(url_for("auth.login"))
 
-        if user:
+        # Buscar usuario con el correo y rol indicados
+        user = Usuario.query.filter_by(correo=correo, rol=rol).first()
+
+        # Validar existencia y contraseña
+        if user and check_password_hash(user.contrasenia, contrasenia):
+            # Guardar sesión
             session["usuario_id"] = user.id_usuario
             session["usuario_nombre"] = user.nombre
             session["usuario_rol"] = user.rol
-            flash(f"Bienvenido {user.nombre}", "success")
-            return redirect(url_for("index"))
+
+            flash(f"Bienvenido {user.nombre} ({user.rol.capitalize()})", "success")
+
+            # Redirigir según el rol
+            if user.rol == "administrador":
+                return redirect(url_for("admin.dashboard"))  # <-- crea esta ruta si no existe
+            elif user.rol == "profesor":
+                return redirect(url_for("profesor.panel"))    # <-- o cambia por tu ruta
+            elif user.rol == "alumno":
+                return redirect(url_for("alumno.panel"))
+            elif user.rol == "visitante":
+                return redirect(url_for("visitante.panel"))
+            else:
+                return redirect(url_for("index"))  # ruta genérica
         else:
-            flash("Correo o contraseña incorrectos", "danger")
+            flash("Correo, contraseña o rol incorrectos.", "danger")
+            return redirect(url_for("auth.login"))
 
     return render_template("inicio_de_sesion.html")
 
-# Logout
+# ----------------- REGISTRO ENVIADO -----------------
+@auth.route("/registroenviado")
+def registro_enviado():
+    return render_template("registroenviado.html")
+
+# ----------------- LOGOUT -----------------
 @auth.route("/logout")
 def logout():
     session.clear()

@@ -45,37 +45,38 @@
       <div class="progress">
         <div class="bar active"></div>
         <div class="bar active"></div>
-        <div class="bar"></div>
-      </div>
-
-      <!-- Tipo de vehículo -->
-      <label class="label">Tipo de Vehículo</label>
-      <div class="vehicle-type">
-        <input type="radio" id="moto" name="vehiculo" value="Motocicleta">
-        <label for="moto" class="btn moto">🛵 Motocicleta</label>
-
-        <input type="radio" id="auto" name="vehiculo" value="Automóvil">
-        <label for="auto" class="btn auto">🚗 Automóvil</label>
+        <div class="bar active"></div>
       </div>
 
       <!-- Formulario -->
-      <form>
-        <label>Marca</label>
-        <input type="text" placeholder="">
+      <form method="POST" action="{{ url_for('auth.crear_cuenta_vehiculo') }}">
+        
+        <!-- Tipo de vehículo -->
+        <label class="label">Tipo de Vehículo</label>
+        <div class="vehicle-type">
+          <input type="radio" id="moto" name="tipo" value="Motocicleta" required>
+          <label for="moto" class="btn moto">🛵 Motocicleta</label>
 
-        <label>Modelo</label>
-        <input type="text" placeholder="">
+          <input type="radio" id="auto" name="tipo" value="Automóvil" required>
+          <label for="auto" class="btn auto">🚗 Automóvil</label>
+        </div>
 
-        <label>Año</label>
-        <input type="number" placeholder="">
+        <label for="marca">Marca</label>
+        <input type="text" id="marca" name="marca" required>
 
-        <label>Placas</label>
-        <input type="text" placeholder="">
+        <label for="modelo">Modelo</label>
+        <input type="text" id="modelo" name="modelo" required>
 
-        <label>Color</label>
-        <input type="text" placeholder="">
+        <label for="anio">Año</label>
+        <input type="number" id="anio" name="anio" required>
 
-        <a href="/registroenviado" class="submit">Completar Registro</a>
+        <label for="placa">Placas</label>
+        <input type="text" id="placa" name="placa" required>
+
+        <label for="color">Color</label>
+        <input type="text" id="color" name="color" required>
+
+        <button type="submit" class="submit">Completar Registro</button>
       </form>
     </div>
   </div>

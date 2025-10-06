@@ -2,11 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="7.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+    <title>Crear Cuenta - Parkeo's</title>
     <link rel="stylesheet" href="../static/css/crear_cuenta.css">
     
-    <title>Crear Cuenta - Parkeo's</title>
 </head>
 <body>
     <div class="reg-container">
@@ -18,37 +16,33 @@
                 <div class="progress-bar" style="width: 33%;"></div>
             </div>
             <p class="pasos">Paso 1 de 3 - Tipo de Cuenta</p>
-            <p1 class="instruccion">Selecciona tu rol:</p1>
-            <div class="role-selection">
-                <a href="/crearestudiante"button type="button" class="role-option">
-                    <div class="icon-text">
-                        <i class="fas fa-user-graduate"></i>
-                        <div class="text">
-                            <h3>Estudiante</h3>
-                            <p>Estudiante inscrito actualmente</p>
-                        </div>
+            <p class="instruccion">Selecciona tu rol:</p>
+
+            <form method="POST" action="{{ url_for('auth.select_role') }}">
+                <button type="submit" name="rol" value="alumno" class="role-option">
+                    <i class="fas fa-user-graduate"></i>
+                    <div class="text">
+                        <h3>Estudiante</h3>
+                        <p>Estudiante inscrito actualmente</p>
                     </div>
-                </a>
-                <a button href="/crearprofesor" type="button" class="role-option">
-                    <div class="icon-text">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                        <div class="text">
-                            <h3>Profesor</h3>
-                            <p>Miembro del profesorado</p>
-                        </div>
+                </button>
+
+                <button type="submit" name="rol" value="profesor" class="role-option">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <div class="text">
+                        <h3>Profesor</h3>
+                        <p>Miembro del profesorado</p>
                     </div>
-                </a>
-                <a href="crear" type="button" class="role-option">
-                    <div class="icon-text">
-                        <i class="fas fa-car"></i>
-                        <div class="text">
-                            <h3>Visitante</h3>
-                            <p>Acceso temporal al estacionamiento</p>
-                        </div>
+                </button>
+
+                <button type="submit" name="rol" value="visitante" class="role-option">
+                    <i class="fas fa-car"></i>
+                    <div class="text">
+                        <h3>Visitante</h3>
+                        <p>Acceso temporal al estacionamiento</p>
                     </div>
-                </a>
-            </div>
-            
+                </button>
+            </form>
         </div>
     </div>
 </body>
