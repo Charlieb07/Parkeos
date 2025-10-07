@@ -1,32 +1,37 @@
 from flask import Flask, render_template, session, redirect, url_for
-from db_config import db
 from flask_migrate import Migrate
-  # Solo importa db aquí
+from db_config import db
+from dotenv import load_dotenv
+import os
+
+# Cargar variables de entorno
+load_dotenv()
 
 def create_app():
     app = Flask(__name__)
-    app.secret_key = "supersecreto"
+    app.secret_key = os.getenv("SECRET_KEY", "default_secret")
 
-    # Configuración de la base de datos PostgreSQL
-    app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://admin:654321@localhost/parkeos"
+    # Configuración de la base de datos desde .env
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-    # Inicializa SQLAlchemy con la app
+    # Inicializa la base de datos y las migraciones
     db.init_app(app)
-    migrate = Migrate(app, db)
+    Migrate(app, db)
 
-    # Importa modelos DESPUÉS de inicializar db (para evitar el ciclo)
+    # Importa modelos dentro del contexto
     with app.app_context():
         from models.registro import Registro
         from models.historial import HistorialAcceso
         from models.parking import EspacioEstacionamiento
         from models.user import Usuario
-        from models.vehiculo import Vehiculo  # Esto asegura que las tablas se registren
+        from models.vehiculo import Vehiculo
 
-    # Importa Blueprints después de que db y modelos están listos
+    # Importa y registra blueprints
     from routes.auth import auth
     app.register_blueprint(auth)
 
+    # Rutas simples
     @app.route("/inicio_de_sesion")
     def index():
         if "usuario_id" not in session:
@@ -39,6 +44,5 @@ def create_app():
 if __name__ == "__main__":
     app = create_app()
     with app.app_context():
-        db.create_all()  # Crea tablas si no existen
+        db.create_all()  # Crea tablas si no existen (solo para desarrollo)
     app.run(debug=True)
- 
