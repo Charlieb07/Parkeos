@@ -4,100 +4,108 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parkeo's - Mi Código QR</title>
-    
     <link rel="stylesheet" href="../static/css/codigo_qr.css">
-    
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 <body>
 
-    <div class="main-container">
+<div class="main-container">
+    <header class="header">
+        <div class="header-title">
+            <h1>Parkeo's</h1>
+            <p>Bienvenido de vuelta, Juan Pérez</p>
+        </div>
+        <div class="header-actions">
+            <i class='bx bx-cog'></i>
+            <i class='bx bx-plus-circle'></i>
+        </div>
+    </header>
 
-        <header class="header">
-            <div class="header-title">
-                <h1>Parkeo's</h1>
-                <p>Bienvenido de vuelta, Juan Pérez</p>
+    <nav class="nav-tabs">
+        <input type="radio" name="tab" id="tab1" checked>
+        <label for="tab1" class="tab">
+            <img src="../static/icons/carro_negro.svg" alt="Resumen" class="map-icon">
+            Resumen
+        </label>
+
+        <input type="radio" name="tab" id="tab2">
+        <label for="tab2" class="tab">
+            <img src="../static/icons/qr_negro.svg" alt="Mi Código QR" class="map-icon">
+            Mi Código QR
+        </label>
+
+        <input type="radio" name="tab" id="tab3">
+        <label for="tab3" class="tab">
+            <img src="../static/icons/maps_negro.svg" alt="Mapa" class="map-icon">
+            Mapa de Estacionamiento
+        </label>
+    </nav>
+
+    <main>
+        <section class="card qr-card">
+            <div class="qr-header">
+                <img src="../static/icons/qr_negro.svg" alt="Código QR" class="map-icon">
+                <div class="qr-text">
+                    <h2>Tu Código QR de Estacionamiento</h2>
+                    <p class="subtitle">Escanea este código para verificar tu acceso al estacionamiento</p>
+                </div>
             </div>
-            <div class="header-actions">
-                <i class='bx bx-cog'></i>
-                <i class='bx bx-plus-circle'></i>
+
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=VEH-12345-ABC1234" alt="Código QR" class="qr-image">
+
+            <div class="vehicle-code">
+                <p>Código del Vehículo</p>
+                <strong>VEH-12345-ABC1234</strong>
             </div>
-        </header>
 
-        <nav class="nav-tabs">
-            <a href="/panelderesumen" class="tab">
-                <i class='bx bx-grid-alt'></i> Resumen
-            </a>
-            <a href="/codigoqr" class="tab">
-                <i class='bx bx-qr-scan'></i> Mi Código QR
-            </a>
-            <a href="/mapadeestacionamiento" class="tab">
-                <i class='bx bx-map-alt'></i> Mapa de Estacionamiento
-            </a>
-        </nav>
+            <div class="qr-actions">
+                <button class="action-btn">
+                    <i class='bx bx-download'></i> Descargar
+                </button>
+                <button class="action-btn">
+                    <i class='bx bx-share-alt'></i> Compartir
+                </button>
+            </div>
+        </section>
 
-        <main>
-            <section class="card qr-card">
-                <i class='bx bx-qr' style="font-size: 1.75rem; color: var(--primary-blue);"></i>
-                <h2>Tu Código QR de Estacionamiento</h2>
-                <p class="subtitle">Escanea este código para verificar tu acceso al estacionamiento</p>
-                
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=VEH-12345-ABC1234" alt="Código QR" class="qr-image">
-
-                <div class="vehicle-code">
-                    <p>Código del Vehículo</p>
-                    <strong>VEH-12345-ABC1234</strong>
+        <section class="card details-card">
+            <h3>Detalles del Vehículo</h3>
+            <p class="subtitle">Información vinculada a este código QR</p>
+            <div class="details-list">
+                <div class="detail-item">
+                    <span class="label">Propietario</span>
+                    <span class="value">Juan Pérez</span>
                 </div>
-
-                <div class="qr-actions">
-                    <button class="action-btn">
-                        <i class='bx bx-download'></i> Descargar
-                    </button>
-                    <button class="action-btn">
-                        <i class='bx bx-share-alt'></i> Compartir
-                    </button>
+                <div class="detail-item">
+                    <span class="label">Tipo de Usuario</span>
+                    <span class="value value-pill">Estudiante</span>
                 </div>
-            </section>
-
-            <section class="card details-card">
-                <h3>Detalles del Vehículo</h3>
-                <p class="subtitle">Información vinculada a este código QR</p>
-                <div class="details-list">
-                    <div class="detail-item">
-                        <span class="label">Propietario</span>
-                        <span class="value">Juan Pérez</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="label">Tipo de Usuario</span>
-                        <span class="value value-pill">Estudiante</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="label">Vehículo</span>
-                        <span class="value">Toyota Camry</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="label">Placa</span>
-                        <span class="value">ABC-1234</span>
-                    </div>
-                    <div class="detail-item">
-                        <span class="label">Zona de Estacionamiento</span>
-                        <span class="value value-pill">Zona del Rafael</span>
-                    </div>
+                <div class="detail-item">
+                    <span class="label">Vehículo</span>
+                    <span class="value">Toyota Camry</span>
                 </div>
-            </section>
+                <div class="detail-item">
+                    <span class="label">Placa</span>
+                    <span class="value">ABC-1234</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Zona de Estacionamiento</span>
+                    <span class="value value-pill">Zona del Rafael</span>
+                </div>
+            </div>
+        </section>
 
-            <section class="card usage-card">
-                <h3>Cómo Usar</h3>
-                <ul>
-                    <li>Presenta este código QR en las entradas del estacionamiento.</li>
-                    <li>Los guardias de seguridad pueden escanear para verificar tu acceso.</li>
-                    <li>Mantén tu código privado y seguro.</li>
-                    <li>Reporta códigos perdidos inmediatamente al administrador.</li>
-                </ul>
-            </section>
-        </main>
-
-    </div>
+        <section class="card usage-card">
+            <h3>Cómo Usar</h3>
+            <ul>
+                <li>Presenta este código QR en las entradas del estacionamiento.</li>
+                <li>Los guardias de seguridad pueden escanear para verificar tu acceso.</li>
+                <li>Mantén tu código privado y seguro.</li>
+                <li>Reporta códigos perdidos inmediatamente al administrador.</li>
+            </ul>
+        </section>
+    </main>
+</div>
 
 </body>
 </html>

@@ -1,19 +1,18 @@
 body {
     font-family: 'Inter', sans-serif;
-    /* Color de fondo igual a la imagen */
     background: linear-gradient(135deg, #5B0A6B, #0A0C72, #190BDA);
-    color: #fff; 
+    color: #fff;
     margin: 0;
     padding: 0;
     display: flex;
     justify-content: center;
-    align-items: flex-start; 
-    min-height: 100vh;
+    align-items: flex-start;
+    min-height: 200vh;
 }
 
 .main-container {
     max-width: 900px;
-    padding: 40px 20px; 
+    padding: 40px 20px;
     text-align: center;
 }
 
@@ -22,7 +21,7 @@ body {
 }
 
 .header .logo {
-    background-color: #5D0090; 
+    background-color: #5D0090;
     border-radius: 20%;
     padding: 20px;
     width: 60px;
@@ -35,7 +34,7 @@ body {
 
 .header .logo .fas {
     font-size: 36px;
-    color: #fff; 
+    color: #fff;
 }
 
 h1 {
@@ -66,6 +65,7 @@ p {
     font-size: 1em;
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
+    text-decoration: none;
 }
 
 .btn-1 {
@@ -74,7 +74,7 @@ p {
 }
 
 .btn-1:hover {
-    background-color: #5B0A6B; 
+    background-color: #5B0A6B;
     color: #000;
 }
 
@@ -84,7 +84,7 @@ p {
 }
 
 .btn-2:hover {
-    background-color: #5B0A6B; 
+    background-color: #5B0A6B;
     color: #000;
 }
 
@@ -96,7 +96,7 @@ p {
 }
 
 .f-card {
-    background-color: rgba(255, 255, 255, 0.1); 
+    background-color: rgba(255, 255, 255, 0.1);
     padding: 30px;
     border-radius: 10px;
     text-align: left;
@@ -106,9 +106,9 @@ p {
 }
 
 .f-card .fas {
-    font-size: 2em; 
-    color: #fff; 
-    margin-bottom: 15px; 
+    font-size: 2em;
+    color: #fff;
+    margin-bottom: 15px;
 }
 
 .f-card h3 {
@@ -118,7 +118,7 @@ p {
 
 .choose {
     background-color: #fff;
-    color: #000; 
+    color: #000;
     padding: 40px;
     border-radius: 10px;
     margin-bottom: 50px;
@@ -127,12 +127,12 @@ p {
 .choose h2 {
     font-size: 2em;
     margin-bottom: 10px;
-    color: #000; 
+    color: #000;
 }
 
 .choose p {
     margin-bottom: 30px;
-    color: #64748B; 
+    color: #64748B;
 }
 
 .options {
@@ -147,18 +147,19 @@ p {
 
 .item .check-icon-purple {
     font-size: 1.5em;
-    color: #4B0082; 
+    color: #4B0082;
     margin-right: 10px;
 }
 
 .item h3 {
     display: inline-block;
     vertical-align: top;
-    color: #000; 
+    color: #000;
     margin: 0;
 }
+
 .item p {
-    color: #64748B; 
+    color: #64748B;
 }
 
 .cta {
@@ -170,3 +171,19 @@ p {
     color: #fff;
 }
 
+.icon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #3b2c8a;
+    border-radius: 20px;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.car-icon {
+    width: 45px;
+    height: 100px;
+}

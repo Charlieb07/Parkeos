@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <title>Iniciar Sesión - Parkeo's</title>
-  <link rel="stylesheet" href="6.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/inicio_de_sesion.css">
 </head>
 <body>
-  <div class="l-container">
-    <div class="logo-container">
-      <i class="fas fa-car"></i>
+  <div class="main-container">
+    <div class="header">
+      <div class="logo">
+        <img src="../static/icons/carro.svg" alt="Icono de carro">
+      </div>
     </div>
+
     <h2>Parkeo's</h2>
     <h3>Gestión de Estacionamiento Escolar</h3>
 
@@ -23,10 +25,18 @@
         <div class="us-roles">
           <p>Soy un:</p>
           <div class="role-options">
-            <a href="/crearestudiante" class="role-btn"><i class="fas fa-user-graduate"></i> Estudiante</a>
-            <a href="/crearprofesor" class="role-btn"><i class="fas fa-chalkboard-teacher"></i> Profesor</a>
-            <a href="/crear" class="role-btn"><i class="fas fa-user"></i> Visitante</a>
-            <a href="/administrador" class="role-btn"><i class="fas fa-user-shield"></i> Administrador</a>
+            <a href="#" class="role-btn" data-role="estudiante">
+              <img src="../static/icons/usuario_negro.svg" alt="Estudiante" class="role-icon"> Estudiante
+            </a>
+            <a href="#" class="role-btn" data-role="profesor">
+              <img src="../static/icons/escudor_negro.svg" alt="Profesor" class="role-icon"> Profesor
+            </a>
+            <a href="#" class="role-btn" data-role="visitante">
+              <img src="../static/icons/carro_negro.svg" alt="Visitante" class="role-icon"> Visitante
+            </a>
+            <a href="#" class="role-btn" data-role="administrador">
+              <img src="../static/icons/escudor_negro.svg" alt="Administrador" class="role-icon"> Administrador
+            </a>
           </div>
         </div>
 
@@ -48,5 +58,16 @@
       </form>
     </div>
   </div>
+
+  <script>
+    const roleButtons = document.querySelectorAll('.role-btn');
+    roleButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        roleButtons.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+  </script>
 </body>
 </html>

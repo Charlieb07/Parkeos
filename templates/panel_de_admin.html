@@ -42,8 +42,8 @@
       padding: 8px 12px;
       border: none;
       border-radius: 6px;
-      background: #dc3545;
-      color: white;
+      background: #ffffff;
+      color: rgb(0, 0, 0);
       text-decoration: none;
       font-size: 14px;
     }
@@ -71,31 +71,31 @@
     .search-bar {
       display: flex;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
 
     .search-bar input {
       flex: 1;
       padding: 8px;
       border: 1px solid #ccc;
-      border-radius: 6px;
+      border-radius: 16px;
     }
 
     .search-bar button {
-      padding: 8px 12px;
+      padding: 8px 1px;
       border: none;
       border-radius: 6px;
-      background: #007bff;
-      color: white;
+      background: #ffffff;
+      color: rgb(0, 0, 0);
       cursor: pointer;
     }
 
     .vehicle {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: right;
       border: 1px solid #ddd;
-      border-radius: 6px;
+      border-radius: 16px;
       padding: 12px;
       margin-bottom: 10px;
     }
@@ -112,16 +112,16 @@
       padding: 4px 8px;
       border-radius: 12px;
       font-size: 12px;
-      color: #fff;
+      color: #ffffff;
       margin-right: 10px;
     }
 
     .activo {
-      background: #28a745;
+      background: #DA0BAD;
     }
 
     .pendiente {
-      background: #6c757d;
+      background: #9fa3a6;
     }
 
     .actions {
@@ -132,8 +132,8 @@
     .actions a {
       padding: 6px 10px;
       border-radius: 6px;
-      background: #17a2b8;
-      color: white;
+      background: #ffffff;
+      color: rgb(0, 0, 0);
       text-decoration: none;
       font-size: 12px;
       margin-left: 5px;
@@ -143,8 +143,8 @@
       padding: 6px 10px;
       border: none;
       border-radius: 6px;
-      background: #007bff;
-      color: #fff;
+      background: #ffffff;
+      color: #000000;
       cursor: pointer;
       font-size: 12px;
       margin-left: 5px;
@@ -158,14 +158,14 @@
         <h1>Panel de Administración</h1>
         <p>Sistema de Gestión Parkeo's</p>
       </div>
-      <a href="/iniciodesesion">Cerrar Sesión</a>
+      <a href="/iniciodesesion"><img src="../static/icons/ajustes.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">Cerrar Sesión</a>
     </header>
 
     <nav>
-      <a href="/panelderesumen">Resumen</a>
-      <a href="/panelderesumen">Usuarios</a>
-      <a href="/vehiculos" class="active">Vehículos</a>
-      <a href="/mapadeestacionamiento">Estacionamiento</a>
+      <a href="/panelderesumen"><img src="../static/icons/advertencia.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">Resumen</a>
+      <a href="/panelderesumen"><img src="../static/icons/usuario_negro.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">Usuarios</a>
+      <a href="/vehiculos" class="active"><img src="../static/icons/carro_negro.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">Vehículos</a>
+      <a href="/mapadeestacionamiento"><img src="../static/icons/maps_negro.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">Estacionamiento</a>
     </nav>
 
     <h2>Gestión de Vehículos</h2>
@@ -178,7 +178,8 @@
 
     <div class="vehicle">
       <div class="info">
-        <strong>ABC-1234</strong>
+        <strong> 
+           ABC-1234</strong><img src="../static/icons/carro_azul.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">
         Toyota Camry • Juan Pérez
       </div>
       <div class="actions">
@@ -190,7 +191,7 @@
 
     <div class="vehicle">
       <div class="info">
-        <strong>XYZ-5678</strong>
+        <strong>XYZ-5678</strong><img src="../static/icons/carro_azul.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">
         Honda Civic • María García
       </div>
       <div class="actions">
@@ -202,7 +203,7 @@
 
     <div class="vehicle">
       <div class="info">
-        <strong>DEF-9012</strong>
+        <strong>DEF-9012</strong><img src="../static/icons/auto_rosa.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">
         Yamaha R15 • Carlos López
       </div>
       <div class="actions">
@@ -214,7 +215,7 @@
 
     <div class="vehicle">
       <div class="info">
-        <strong>GHI-3456</strong>
+        <strong>GHI-3456</strong><img src="../static/icons/carro_azul.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">
         BMW X3 • Ana Rodríguez
       </div>
       <div class="actions">

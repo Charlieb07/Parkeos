@@ -2,53 +2,54 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="7.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../static/css/crear_cuenta.css">
-    
     <title>Crear Cuenta - Parkeo's</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/crear_cuenta.css">
 </head>
 <body>
     <div class="reg-container">
-        <a href="/registro" class="back-link"><i class="fas fa-arrow-left"></i> Atrás</a>
-        
+        <a href="/registro" class="back-link">
+            <img src="../static/icons/flecha.svg" alt="Atrás" class="icon-back"> Atrás
+        </a>
+
         <div class="reg-box">
             <h4>Crear Cuenta</h4>
+
+            
+
+            <p class="pasos">Paso 1 de 3 - Tipo de Cuenta</p>
+            
             <div class="progress-bar-container">
                 <div class="progress-bar" style="width: 33%;"></div>
             </div>
-            <p class="pasos">Paso 1 de 3 - Tipo de Cuenta</p>
-            <p1 class="instruccion">Selecciona tu rol:</p1>
+<span class="instruccion">Selecciona tu rol:</span>
             <div class="role-selection">
-                <a href="/crearestudiante"button type="button" class="role-option">
-                    <div class="icon-text">
-                        <i class="fas fa-user-graduate"></i>
-                        <div class="text">
-                            <h3>Estudiante</h3>
-                            <p>Estudiante inscrito actualmente</p>
-                        </div>
+                <a href="/crearestudiante" class="role-option">
+                    <img src="../static/icons/usuario_negro.svg" alt="Estudiante">
+                    <div class="text">
+                        <h3>Estudiante</h3>
+                        <p>Estudiante inscrito actualmente</p>
                     </div>
                 </a>
-                <a button href="/crearprofesor" type="button" class="role-option">
-                    <div class="icon-text">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                        <div class="text">
-                            <h3>Profesor</h3>
-                            <p>Miembro del profesorado</p>
-                        </div>
+
+                <a href="/crearprofesor" class="role-option">
+                    <img src="../static/icons/escudor_negro.svg" alt="Profesor">
+                    <div class="text">
+                        <h3>Profesor</h3>
+                        <p>Miembro del profesorado</p>
                     </div>
                 </a>
-                <a href="crear" type="button" class="role-option">
-                    <div class="icon-text">
-                        <i class="fas fa-car"></i>
-                        <div class="text">
-                            <h3>Visitante</h3>
-                            <p>Acceso temporal al estacionamiento</p>
-                        </div>
+
+                <a href="/crearvisitante" class="role-option">
+                    <img src="../static/icons/carro_negro.svg" alt="Visitante">
+                    <div class="text">
+                        <h3>Visitante</h3>
+                        <p>Acceso temporal al estacionamiento</p>
                     </div>
                 </a>
             </div>
-            
+
+            <button class="continuar-btn">Continuar</button>
         </div>
     </div>
 </body>

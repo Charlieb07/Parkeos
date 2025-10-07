@@ -5,69 +5,59 @@
   <title>Crear Cuenta</title>
   <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
   <link rel="stylesheet" href="../static/css/crear_profesor.css">
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      position: relative;
-    }
-
-    .back-btn {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      background: #2e00ff;
-      color: white;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 30px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-    }
-  </style>
 </head>
 <body>
 
-  <!-- Botón "Atrás" fuera del recuadro -->
-  <a href="/crearcuenta" class="back-btn">Atrás</a>
+  <a href="/registro" class="back-btn">
+    <img src="../static/icons/flecha.svg" alt="Atrás"> Atrás
+  </a>
 
-  <div class="Sesion"> 
-    <form action="" class="formulario">
-      <h1 class="titulo">Crear Cuenta</h1>
-      <p class="paso">Paso 2 de 3 - Información Personal</p>
-      
-      <div class="contenedor">
-        <label for="nombre" class="label">Nombre</label>
-        <input type="text" id="nombre" class="input" placeholder="">
-      </div>
+  <div class="reg-container">
+    <div class="Sesion"> 
+      <form action="" class="formulario">
+        <h1 class="titulo">Crear Cuenta</h1>
+        <p class="paso">Paso 2 de 3 - Información Personal</p>
 
-      <div class="contenedor">
-        <label for="apellido" class="label">Apellido</label>
-        <input type="text" id="apellido" class="input" placeholder="">
-      </div>
+        <div class="progress-bar-container">
+          <div class="progress-segment filled"></div>
+          <div class="progress-segment filled"></div>
+          <div class="progress-segment"></div>
+        </div>
 
-      <div class="contenedor">
-        <label for="correo" class="label">Correo Electrónico</label>
-        <input type="email" id="correo" class="input" placeholder="">
-      </div>
+        <div class="contenedor-doble">
+          <div class="contenedor">
+            <label for="nombre" class="label">Nombre</label>
+            <input type="text" id="nombre" class="input" placeholder="">
+          </div>
 
-      <div class="contenedor">
-        <label for="departamento" class="label">Departamento</label>
-        <input type="text" id="departamento" class="input" placeholder="">
-      </div>
+          <div class="contenedor">
+            <label for="apellido" class="label">Apellido</label>
+            <input type="text" id="apellido" class="input" placeholder="">
+          </div>
+        </div>
 
-      <div class="contenedor">
-        <label for="password" class="label">Contraseña</label>
-        <input type="password" id="password" class="input" placeholder="">
-      </div>
+        <div class="contenedor">
+          <label for="correo" class="label">Correo Electrónico</label>
+          <input type="email" id="correo" class="input" placeholder="">
+        </div>
 
-      <!-- Botón "Continuar" dentro del formulario -->
-      <div class="contenedor">
-        <a href="/crearcuentavehiculo" class="boton">Continuar</a>
-      </div>
-    </form>
+        <div class="contenedor">
+          <label for="departamento" class="label">Departamento</label>
+          <input type="text" id="departamento" class="input" placeholder="">
+        </div>
+
+        <div class="contenedor">
+          <label for="password" class="label">Contraseña</label>
+          <input type="password" id="password" class="input" placeholder="">
+        </div>
+
+        <div class="contenedor-centro">
+          <a href="/crearcuentavehiculo" class="boton">Continuar</a>
+        </div>
+
+      </form>
+    </div>
   </div>
+
 </body>
 </html>

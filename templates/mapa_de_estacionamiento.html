@@ -5,7 +5,7 @@
   <title>Mapa de Estacionamiento</title>
   <style>
     body {
-      font-family: Arial;
+      font-family: Arial, sans-serif;
       background: #f0f0f0;
       margin: 0;
       padding: 0;
@@ -17,35 +17,75 @@
       margin: 20px auto;
       background: white;
       padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     }
 
     h1 {
-      font-size: 22px;
+      font-size: 40px;
       margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 1px;
+    }
+
+    .header-icons img {
+      width: 100px;
+      height: 50px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .header-icons img:hover {
+      transform: scale(1.15);
     }
 
     nav {
       margin-bottom: 15px;
+      display: inline-flex;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e0e0e0;
+      width: 100%;
     }
 
     .nav-btn {
-      display: inline-block;
-      margin: 5px;
-      padding: 8px 12px;
-      background: #e0e0e0;
-      border-radius: 6px;
+      flex: 1;
+      text-align: center;
+      padding: 10px 14px;
+      background: #ffffffd2;
       text-decoration: none;
       color: #333;
       font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.3s, color 0.3s;
+      cursor: pointer;
     }
 
     .nav-btn.active {
-      background: blue;
+      background: #190BDA;
       color: white;
     }
 
+    .nav-btn:hover {
+      background: #7c42d8;
+      color: white;
+    }
+
+    .nav-btn img {
+      width: 50px;
+      height: 45px;
+    }
+
     img {
-      width: 100%;
       margin: 10px 0;
     }
 
@@ -53,17 +93,34 @@
       border: 1px solid #ccc;
       padding: 10px;
       margin: 10px 0;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .porcentaje {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ffffff;
+      color: #16A249;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      border: 2px solid #16A249;
     }
 
     .barra {
       height: 10px;
       background: #ccc;
       margin-top: 5px;
+      border-radius: 5px;
+      overflow: hidden;
     }
 
     .barra div {
       height: 10px;
-      background: green;
+      background: #16A249;
     }
 
     .status {
@@ -71,12 +128,14 @@
       background: #ccc;
       padding: 2px 6px;
       border-radius: 8px;
-      margin-left: 10px;
+      margin-left: 450px;
+      text-align: right;
     }
 
     .leyenda {
       border: 1px solid #ccc;
       padding: 10px;
+      border-radius: 8px;
     }
 
     .dot {
@@ -91,54 +150,143 @@
     .amarillo { background: orange; }
     .rojo { background: red; }
     .gris { background: gray; }
+
+    .map-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .map-title h2 {
+      margin: 0;
+      font-size: 22px;
+      color: #333;
+    }
+
+    .map-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .icon-box img {
+      width: 50px;
+      height: 35px;
+    }
+
+    .zona h3 {
+      display: flex;
+      align-items: center;
+      margin: 0 0 5px 0;
+      font-size: 18px;
+      color: #333;
+    }
   </style>
 </head>
 <body>
   <div class="contenedor">
-    <h1>Parkeo’s</h1>
+    <h1>
+      Parkeo’s
+      <span class="header-icons">
+        <img src="../static/icons/ajustes.svg" alt="Ajustes">
+        <img src="../static/icons/salir.svg" alt="Salir">
+      </span>
+    </h1>
     <p>Bienvenido de vuelta, Juan Pérez</p>
 
     <nav>
-      <a href="/mestacionamientoresumen" class="nav-btn">Resumen</a>
-      <a href="/codigoqr" class="nav-btn">Mi Código QR</a>
-      <a href="/mapadeestacionamiento" class="nav-btn">Mapa</a>
+      <a class="nav-btn">
+        <img src="../static/icons/carro_negro.svg" alt="Resumen">
+        Resumen
+      </a>
+      <a class="nav-btn">
+        <img src="../static/icons/qr_negro.svg" alt="QR">
+        Mi Código QR
+      </a>
+      <a class="nav-btn active">
+        <img src="../static/icons/maps_negro.svg" alt="Mapa">
+        Mapa de Estacionamiento
+      </a>
     </nav>
 
-    <h2>Mapa de Estacionamiento</h2>
+    <div class="map-title">
+      <img src="../static/icons/maps_negro.svg" alt="Mapa" class="map-icon">
+      <h2>Mapa de Estacionamiento</h2>
+    </div>
     <p>Disponibilidad en tiempo real</p>
+
     <img src="https://via.placeholder.com/600x300?text=Mapa+de+Estacionamiento" alt="Mapa">
 
     <div class="zona">
-      <h3>Zona de Motocicletas</h3>
-      <p>18 disponibles - 32/50 ocupados - 64% ocupado</p>
+      <span class="porcentaje">64% ocupado</span>
+      <h3>
+        <span class="icon-box">
+          <img src="../static/icons/bici.svg" alt="Moto">
+        </span>
+        Zona de Motocicletas
+      </h3>
+      <p>Área designada para motocicletas y scooters</p>
+      <p>18 disponibles - 32/50 ocupados</p>
       <div class="barra"><div style="width:64%"></div></div>
     </div>
 
     <div class="zona">
-      <h3>Zona de Autos - Estudiantes</h3>
-      <p>35 disponibles - 85/120 ocupados - 71% ocupado</p>
+      <span class="porcentaje">71% ocupado</span>
+      <h3>
+        <span class="icon-box">
+          <img src="../static/icons/carro_azul.svg" alt="Auto">
+        </span>
+        Zona de Autos - Estudiantes
+      </h3>
+      <p>Área de estacionamiento reservada para estudiantes</p>
+      <p>35 disponibles - 85/120 ocupados</p>
       <div class="barra"><div style="width:71%"></div></div>
     </div>
 
     <div class="zona">
-      <h3>Zona de Profesores</h3>
-      <p>35 disponibles - 45/80 ocupados - 56% ocupado <span class="status">Sin Acceso</span></p>
+      <span class="porcentaje">56% ocupado</span>
+      <h3>
+        <span class="icon-box">
+          <img src="../static/icons/carro_gris.svg" alt="Profesor">
+        </span>
+        Zona de Profesores
+      </h3>
+      <p>Estacionamiento reservado para miembros del profesorado</p>
+      <p>35 disponibles - 45/80 ocupados <span class="status">Sin Acceso</span></p>
       <div class="barra"><div style="width:56%"></div></div>
     </div>
 
     <div class="zona">
-      <h3>Zona de Visitantes</h3>
-      <p>8 disponibles - 22/30 ocupados - 73% ocupado <span class="status">Sin Acceso</span></p>
+      <span class="porcentaje">73% ocupado</span>
+      <h3>
+        <span class="icon-box">
+          <img src="../static/icons/visita.svg" alt="Visitante">
+        </span>
+        Zona de Visitantes
+      </h3>
+      <p>Estacionamiento temporal para visitantes</p>
+      <p>8 disponibles - 22/30 ocupados <span class="status">Sin Acceso</span></p>
       <div class="barra"><div style="width:73%"></div></div>
     </div>
 
     <div class="leyenda">
-      <h3>Leyenda</h3>
-      <p><span class="dot verde"></span> Menos del 75% ocupado</p>
-      <p><span class="dot amarillo"></span> 75-90% ocupado</p>
-      <p><span class="dot rojo"></span> Más del 90% ocupado</p>
-      <p><span class="dot gris"></span> Sin acceso</p>
+      <h3>Leyenda del Mapa</h3>
+      <p><span class="dot verde"></span> Espacios disponibles (Menos del 75% de capacidad)</p>
+      <p><span class="dot amarillo"></span> Espacios limitados (75-90% de capacidad)</p>
+      <p><span class="dot rojo"></span> Casi lleno (Más del 90% de capacidad)</p>
+      <p><span class="dot gris"></span> Sin acceso para tu tipo de usuario</p>
     </div>
   </div>
+
+  <script>
+    const botones = document.querySelectorAll('.nav-btn');
+    botones.forEach(boton => {
+      boton.addEventListener('click', e => {
+        e.preventDefault();
+        botones.forEach(b => b.classList.remove('active'));
+        boton.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
