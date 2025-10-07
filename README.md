@@ -33,7 +33,7 @@ git config --global user.email "tucorreo@github.com"
 ### Crear el entorno virtual
 
 ```bash
-python -m venv env
+python -m venv .venv
 ```
 
 ### Activar el entorno virtual
@@ -97,15 +97,21 @@ flask --app app.py run
 Para tener los cambios de los demas:
 
 ```bash
-git push origin nombre-de-la-rama
+git pull origin nombre-de-la-rama
 ```
 
 ---
 
+Para cambiar y/o crear rama propia:
+
+```bash
+git branch tuname
+```
+
 Para subir cambios a tu rama:
 
 ```bash
-git push origin nombre-de-la-rama
+git pull origin nombre-de-la-rama
 ```
 
 Para subir cambios a tu rama:
@@ -131,4 +137,4 @@ Consulta el cronograma del proyecto [aquí](https://docs.google.com/spreadsheets
 
 ## ⚖️ Licencia
 
-Este proyecto está bajo la licencia **MIT**.
+Este proyecto está bajo la licencia **QUE TE IMPORTA**.
