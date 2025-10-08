@@ -21,7 +21,7 @@ def create_app():
         from models.historial import HistorialAcceso
         from models.parking import EspacioEstacionamiento
         from models.user import Usuario
-        from models.vehiculo import Vehiculo  # Esto asegura que las tablas se registren
+        from models.vehiculo import Vehiculo 
 
     # Importa Blueprints después de que db y modelos están listos
     from routes.auth import auth

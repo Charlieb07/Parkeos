@@ -37,6 +37,10 @@ def crear_estudiante():
         matricula = int(request.form["matricula"])
         password = request.form["password"]
 
+        if not email.endswith("@iztapalapa.tecnm.mx"):
+            flash("El correo debe pertenecer al dominio @iztapalapa.tecnm.mx", "danger")
+            return redirect(url_for("auth.crear_estudiante"))
+
         session["registro"] = {
             "rol": "alumno",
             "nombre": f"{nombre} {apellido}",
@@ -57,6 +61,10 @@ def crear_profesor():
         correo = request.form["correo"]
         departamento = request.form["departamento"]
         password = request.form["password"]
+
+        if not correo.endswith("@iztapalapa.tecnm.mx"):
+            flash("El correo debe pertenecer al dominio @iztapalapa.tecnm.mx", "danger")
+            return redirect(url_for("auth.crear_profesor"))
 
         session["registro"] = {
             "rol": "profesor",
@@ -106,7 +114,6 @@ def crear_cuenta_vehiculo():
             flash("Error: sesión expirada. Intenta nuevamente.", "danger")
             return redirect(url_for("auth.crear_cuenta"))
 
-        # Verificar si el correo ya existe antes de insertar
         existente = Usuario.query.filter_by(correo=datos["email"]).first()
         if existente:
             flash("Ese correo ya está registrado. Intenta iniciar sesión o usa otro correo.", "warning")
@@ -157,6 +164,8 @@ def login():
         contrasenia = request.form.get("contrasenia")
         rol = request.form.get("rol")
 
+        print (correo)
+        print (contrasenia)
         # Validar que haya rol seleccionado
         if not rol:
             flash("Por favor, selecciona un rol antes de iniciar sesión.", "warning")
@@ -176,15 +185,15 @@ def login():
 
             # Redirigir según el rol
             if user.rol == "administrador":
-                return redirect(url_for("admin.dashboard"))  # <-- crea esta ruta si no existe
+                return redirect(url_for(""))  
             elif user.rol == "profesor":
-                return redirect(url_for("profesor.panel"))    # <-- o cambia por tu ruta
+                return redirect(url_for("profesor.panel"))  
             elif user.rol == "alumno":
                 return redirect(url_for("alumno.panel"))
             elif user.rol == "visitante":
                 return redirect(url_for("visitante.panel"))
             else:
-                return redirect(url_for("index"))  # ruta genérica
+                return redirect(url_for("index"))  
         else:
             flash("Correo, contraseña o rol incorrectos.", "danger")
             return redirect(url_for("auth.login"))
@@ -195,6 +204,12 @@ def login():
 @auth.route("/registroenviado")
 def registro_enviado():
     return render_template("registroenviado.html")
+
+# ----------------- ADMIN-----------------
+@auth.route("/administrador")
+def registro_enviado():
+    return render_template("adminitrador.html")
+
 
 # ----------------- LOGOUT -----------------
 @auth.route("/logout")
