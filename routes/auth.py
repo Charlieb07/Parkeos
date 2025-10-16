@@ -22,13 +22,13 @@ def select_role():
     elif rol == "profesor":
         return render_template("crear_profesor.html")
     elif rol == "visitante":
-        return render_template("crear.html")
+        return render_template("crear_visitante.html")
     else:
         flash("Rol no válido.", "danger")
         return redirect(url_for("auth.crear_cuenta"))
 
 # ----------------- ESTUDIANTE -----------------
-@auth.route("/crear_estudiante", methods=["GET", "POST"])
+@auth.route("/crearestudiante", methods=["GET", "POST"])
 def crear_estudiante():
     if request.method == "POST":
         nombre = request.form["nombre"]
@@ -53,7 +53,7 @@ def crear_estudiante():
     return render_template("crear_estudiante.html")
 
 # ----------------- PROFESOR -----------------
-@auth.route("/crear_profesor", methods=["GET", "POST"])
+@auth.route("/crearprofesor", methods=["GET", "POST"])
 def crear_profesor():
     if request.method == "POST":
         nombre = request.form["nombre"]
@@ -78,25 +78,25 @@ def crear_profesor():
     return render_template("crear_profesor.html")
 
 # ----------------- VISITANTE -----------------
-@auth.route("/crear_visitante", methods=["GET", "POST"])
+@auth.route("/crearvisitante", methods=["GET", "POST"])
 def crear_visitante():
     if request.method == "POST":
         nombre = request.form["nombre"]
         apellido = request.form["apellido"]
-        correo = request.form["correo"]
+        email = request.form["email"]
         telefono = request.form["telefono"]
         password = request.form["password"]
 
         session["registro"] = {
             "rol": "visitante",
             "nombre": f"{nombre} {apellido}",
-            "email": correo,
+            "email": email,
             "telefono": telefono,
             "password": password,
         }
         return redirect(url_for("auth.crear_cuenta_vehiculo"))
 
-    return render_template("crear.html")
+    return render_template("crear_visitante.html")
 
 # ----------------- VEHÍCULO (PASO FINAL) -----------------
 @auth.route("/crearcuentavehiculo", methods=["GET", "POST"])
@@ -128,7 +128,8 @@ def crear_cuenta_vehiculo():
                 telefono=datos.get("telefono"),
                 rol=datos["rol"],
                 matricula=datos.get("matricula"),
-                pago_activo=False
+                pago_activo=False,
+                estado='pendiente'
             )
             db.session.add(nuevo_usuario)
             db.session.commit()  # Guardar para obtener id_usuario
@@ -176,6 +177,11 @@ def login():
 
         # Validar existencia y contraseña
         if user and check_password_hash(user.contrasenia, contrasenia):
+
+            # 🔹 Validar si el usuario está pendiente
+            if user.estado == "pendiente":
+                flash("Tu cuenta aún no ha sido aprobada por el administrador. Por favor, espera la confirmación.", "warning")
+                return redirect(url_for("auth.login"))
             # Guardar sesión
             session["usuario_id"] = user.id_usuario
             session["usuario_nombre"] = user.nombre
@@ -185,7 +191,7 @@ def login():
 
             # Redirigir según el rol
             if user.rol == "administrador":
-                return redirect(url_for(""))  
+                return redirect(url_for("admin.admin_resumen"))  
             elif user.rol == "profesor":
                 return redirect(url_for("profesor.panel"))  
             elif user.rol == "alumno":
@@ -200,15 +206,11 @@ def login():
 
     return render_template("inicio_de_sesion.html")
 
+
 # ----------------- REGISTRO ENVIADO -----------------
 @auth.route("/registroenviado")
 def registro_enviado():
     return render_template("registroenviado.html")
-
-# ----------------- ADMIN-----------------
-@auth.route("/administrador")
-def registro_enviado():
-    return render_template("adminitrador.html")
 
 
 # ----------------- LOGOUT -----------------

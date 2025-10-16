@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear Cuenta - Visitante</title>
+<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='imagenes/icono.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/crear_profesor.css') }}">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #5B0A6B, #0A0C72, #190BDA);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 60px 20px;
+  }
+
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    width: 80%;
+    max-width: 700px;
+    transition: transform 0.2s ease;
+  }
+
+  .back-btn img {
+    width: 22px;
+    height: 22px;
+    filter: invert(1);
+  }
+
+  .back-btn:hover {
+    transform: translateX(-5px);
+  }
+
+  .form-container {
+    background-color: #f8f5ff;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 700px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: #222;
+  }
+
+  p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  .progress-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    height: 12px;
+  }
+
+  .progress-bar div {
+    flex: 1;
+    border-radius: 8px;
+    background-color: #dcdcdc;
+  }
+
+  .progress-bar div.filled {
+    background-color: #27378c;
+  }
+
+  label {
+    font-weight: bold;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    gap: 20px;
+  }
+
+  .form-group input {
+    flex: 1;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #190BDA;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn:hover {
+    background-color: #7f5eb0;
+  }
+
+  @media (max-width: 768px) {
+    .form-container { padding: 25px; width: 95%; }
+    h2 { font-size: 26px; }
+    p { font-size: 16px; }
+    label, input, .btn { font-size: 16px; }
+    .form-group { flex-direction: column; gap: 10px; }
+    .back-btn { width: 95%; font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Botón Atrás con Flask -->
+  <a href="{{ url_for('auth.crear_cuenta') }}" class="back-btn">
+    <img src="{{ url_for('static', filename='icons/flecha.svg') }}" alt="Atrás"> Atrás
+  </a>
+
+  <div class="form-container">
+    <h2>Crear Cuenta</h2>
+    <p>Paso 2 de 3 - Información Personal</p>
+
+    <div class="progress-bar">
+      <div class="filled"></div>
+      <div class="filled"></div>
+      <div></div>
+    </div>
+
+    <!-- Formulario Flask funcional -->
+    <form method="POST" action="{{ url_for('auth.crear_visitante') }}">
+
+        <div>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+        </div>
+        <div>
+          <label for="apellido">Apellido</label>
+          <input type="text" id="apellido" name="apellido" placeholder="Apellido" required>
+        </div>
+
+      <label for="email">Correo Electrónico</label>
+      <input type="email" id="email" name="email" placeholder="Correo Electrónico" required>
+
+      <label for="telefono">Número de Teléfono</label>
+      <input type="tel" id="telefono" name="telefono" placeholder="Número de Teléfono" required>
+
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" name="password" placeholder="Contraseña" required>
+
+      <button type="submit" class="btn">Continuar</button>
+    </form>
+  </div>
+
+</body>
+</html>

@@ -3,60 +3,78 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Panel de Administración - ParKeo</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>Panel de Administración - ParKeo’s</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/administrador.css">
 </head>
+
 <body>
   <div class="app">
+
     <header class="topbar">
       <div>
         <h1 class="title">Panel de Administración</h1>
-        <div class="subtitle">Sistema de Gestión ParKeo</div>
+        <div class="subtitle">Sistema de Gestión Parkeo’s</div>
       </div>
+
       <div class="top-actions">
-        <button class="icon-btn ghost">⚙️</button>
-        <button class="btn primary small">Cerrar Sesión</button>
+        <img src="../static/icons/ajustes.svg" alt="ajustes">
+        <div>Cerrar Sesión</div>
       </div>
     </header>
 
     <nav class="tabs">
-      <a href="/panelderesumen" class="tab">Resumen</a>
-      <button class="tab">Usuarios</button>
-      <button class="tab">Vehículos</button>
-      <a href="/mapadeestacionamiento" class="tab active">Estacionamiento</a>
+      <input type="radio" name="tab" id="tab1" checked>
+      <label for="tab1" class="tab">
+        <img src="../static/icons/advertencia.svg" alt=""> Resumen
+      </label>
+
+      <input type="radio" name="tab" id="tab2">
+      <label for="tab2" class="tab">
+        <img src="../static/icons/usuario_negro.svg" alt=""> Usuarios
+      </label>
+
+      <input type="radio" name="tab" id="tab3">
+      <label for="tab3" class="tab">
+        <img src="../static/icons/carro_negro.svg" alt=""> Vehículos
+      </label>
+
+      <input type="radio" name="tab" id="tab4">
+      <label for="tab4" class="tab">
+        <img src="../static/icons/maps_negro.svg" alt=""> Estacionamiento
+      </label>
     </nav>
 
     <section class="kpis">
-      <div class="kpi card">
-        <div class="kpi-title">Capacidad Total</div>
-        <div class="kpi-row">
-          <div class="kpi-value">280</div>
-          <div class="kpi-icon">🚗</div>
+      <div class="kpi">
+        <p class="kpi-title">Capacidad Total</p>
+        <div class="kpi-content">
+          <h2>280</h2>
+          <img src="../static/icons/carro_negro.svg" alt="">
         </div>
       </div>
 
-      <div class="kpi card">
-        <div class="kpi-title">Ocupado</div>
-        <div class="kpi-row">
-          <div class="kpi-value">184</div>
-          <div class="badge pill">66%</div>
+      <div class="kpi">
+        <p class="kpi-title">Ocupado</p>
+        <div class="kpi-content">
+          <h2>184</h2>
+          <span class="kpi-badge green">66%</span>
         </div>
       </div>
 
-      <div class="kpi card">
-        <div class="kpi-title">Disponible</div>
-        <div class="kpi-row">
-          <div class="kpi-value">96</div>
-          <button class="icon-btn">＋</button>
+      <div class="kpi">
+        <p class="kpi-title">Disponible</p>
+        <div class="kpi-content">
+          <h2>96</h2>
+          <button class="plus-btn">+</button>
         </div>
       </div>
 
-      <div class="kpi card">
-        <div class="kpi-title">Zonas</div>
-        <div class="kpi-row">
-          <div class="kpi-value">4</div>
-          <button class="icon-btn ghost">⚙️</button>
+      <div class="kpi">
+        <p class="kpi-title">Zonas</p>
+        <div class="kpi-content">
+          <h2>4</h2>
+          <img src="../static/icons/ajustes.svg" alt="">
         </div>
       </div>
     </section>
@@ -65,223 +83,83 @@
       <h2>Gestión de Zonas de Estacionamiento</h2>
       <p class="desc">Gestionar capacidad y configuraciones para cada zona de estacionamiento</p>
 
-      <!-- ZONA: Motocicletas -->
-      <article class="zone card">
-        <div class="zone-head">
-          <div class="zone-left">
-            <div class="zone-icon moto">🏍️</div>
+      <article class="zone">
+        <div class="zone-header">
+          <div class="zone-info">
+            <div class="zone-icon">
+              <img src="../static/icons/bici.svg" alt="moto">
+            </div>
             <div>
-              <div class="zone-title">Zona de Motocicletas</div>
-              <div class="chips">
-                <span class="chip">estudiantes</span>
-                <span class="chip">profesores</span>
-                <span class="chip">visitantes</span>
+              <h3>Zona de Motocicletas</h3>
+              <div class="zone-tags">
+                <span>Permitido:</span>
+                <span class="tag">estudiantes</span>
+                <span class="tag">profesores</span>
+                <span class="tag">visitantes</span>
               </div>
             </div>
           </div>
-          <div class="zone-right">
-            <div class="occupancy-pill">64% ocupado</div>
-            <button class="icon-btn ghost small">⚙️</button>
-          </div>
+          <span class="occupancy green">64% ocupado</span>
         </div>
 
-        <div class="zone-controls">
-          <div class="control-block">
+        <div class="zone-body">
+          <div class="zone-item">
             <label>Capacidad Total</label>
-            <div class="number-control">
-              <button class="small">-</button>
+            <div class="num-control">
+              <button>-</button>
               <input type="text" value="50" readonly>
-              <button class="small">+</button>
+              <button>+</button>
             </div>
           </div>
 
-          <div class="control-block">
+          <div class="zone-item">
             <label>Actualmente Ocupado</label>
             <div class="info">32 espacios</div>
           </div>
 
-          <div class="control-block">
+          <div class="zone-item">
             <label>Espacios Disponibles</label>
-            <div class="badge success">18 espacios</div>
+            <div class="info green-text">18 espacios</div>
           </div>
         </div>
 
-        <div class="progress-wrap">
-          <div class="progress"><div class="progress-fill" style="width:64%"></div></div>
-          <div class="progress-text">32 / 50</div>
+        <div class="progress">
+          <div class="progress-bar" style="width: 64%"></div>
         </div>
+        <p class="progress-text">32 / 50</p>
 
         <div class="zone-actions">
-          <button class="btn ghost">⚙️ Configurar</button>
-          <button class="btn ghost">🔍 Ver Detalles</button>
-          <button class="btn ghost">📑 Generar Reporte</button>
+          <button class="action-btn">
+            <img src="../static/icons/ajustes.svg" alt=""> Configurar
+          </button>
+          <button class="action-btn">Ver Detalles</button>
+          <button class="action-btn">Generar Reporte</button>
         </div>
       </article>
 
-      <!-- ZONA: Autos - Estudiantes -->
-      <article class="zone card">
-        <div class="zone-head">
-          <div class="zone-left">
-            <div class="zone-icon car">🚗</div>
-            <div>
-              <div class="zone-title">Zona de Autos - Estudiantes</div>
-              <div class="chips">
-                <span class="chip">estudiantes</span>
-              </div>
-            </div>
-          </div>
-          <div class="zone-right">
-            <div class="occupancy-pill orange">71% ocupado</div>
-            <button class="icon-btn ghost small">⚙️</button>
-          </div>
+      <section class="acciones">
+        <h2>Acciones Rápidas</h2>
+        <p>Tareas administrativas comunes</p>
+
+        <div class="acciones-grid">
+          <a href="#">
+            <img src="../static/icons/suma_negra.svg" alt="Agregar Zona"> Agregar Nueva Zona
+          </a>
+
+          <a href="#" class="configuracion">
+            <img src="../static/icons/ajustes.svg" alt="Configuraciones del sistema"> Configuraciones del sistema
+          </a>
+
+          <a href="#">
+            Exportar Reporte
+          </a>
+
+          <a href="#">
+            Reiniciar Contadores
+          </a>
         </div>
-
-        <div class="zone-controls">
-          <div class="control-block">
-            <label>Capacidad Total</label>
-            <div class="number-control">
-              <button class="small">-</button>
-              <input type="text" value="120" readonly>
-              <button class="small">+</button>
-            </div>
-          </div>
-
-          <div class="control-block">
-            <label>Actualmente Ocupado</label>
-            <div class="info">85 espacios</div>
-          </div>
-
-          <div class="control-block">
-            <label>Espacios Disponibles</label>
-            <div class="badge success">35 espacios</div>
-          </div>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress"><div class="progress-fill" style="width:71%"></div></div>
-          <div class="progress-text">85 / 120</div>
-        </div>
-
-        <div class="zone-actions">
-          <button class="btn ghost">⚙️ Configurar</button>
-          <button class="btn ghost">🔍 Ver Detalles</button>
-          <button class="btn ghost">📑 Generar Reporte</button>
-        </div>
-      </article>
-
-      <!-- ZONA: Profesores -->
-      <article class="zone card">
-        <div class="zone-head">
-          <div class="zone-left">
-            <div class="zone-icon teacher">👨‍🏫</div>
-            <div>
-              <div class="zone-title">Zona de Profesores</div>
-              <div class="chips">
-                <span class="chip">profesores</span>
-              </div>
-            </div>
-          </div>
-          <div class="zone-right">
-            <div class="occupancy-pill">56% ocupado</div>
-            <button class="icon-btn ghost small">⚙️</button>
-          </div>
-        </div>
-
-        <div class="zone-controls">
-          <div class="control-block">
-            <label>Capacidad Total</label>
-            <div class="number-control">
-              <button class="small">-</button>
-              <input type="text" value="80" readonly>
-              <button class="small">+</button>
-            </div>
-          </div>
-
-          <div class="control-block">
-            <label>Actualmente Ocupado</label>
-            <div class="info">45 espacios</div>
-          </div>
-
-          <div class="control-block">
-            <label>Espacios Disponibles</label>
-            <div class="badge success">35 espacios</div>
-          </div>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress"><div class="progress-fill" style="width:56%"></div></div>
-          <div class="progress-text">45 / 80</div>
-        </div>
-
-        <div class="zone-actions">
-          <button class="btn ghost">⚙️ Configurar</button>
-          <button class="btn ghost">🔍 Ver Detalles</button>
-          <button class="btn ghost">📑 Generar Reporte</button>
-        </div>
-      </article>
-
-      <!-- ZONA: Visitantes -->
-      <article class="zone card">
-        <div class="zone-head">
-          <div class="zone-left">
-            <div class="zone-icon visitor">🧑‍🤝‍🧑</div>
-            <div>
-              <div class="zone-title">Zona de Visitantes</div>
-              <div class="chips">
-                <span class="chip">visitantes</span>
-              </div>
-            </div>
-          </div>
-          <div class="zone-right">
-            <div class="occupancy-pill green">73% ocupado</div>
-            <button class="icon-btn ghost small">⚙️</button>
-          </div>
-        </div>
-
-        <div class="zone-controls">
-          <div class="control-block">
-            <label>Capacidad Total</label>
-            <div class="number-control">
-              <button class="small">-</button>
-              <input type="text" value="30" readonly>
-              <button class="small">+</button>
-            </div>
-          </div>
-
-          <div class="control-block">
-            <label>Actualmente Ocupado</label>
-            <div class="info">22 espacios</div>
-          </div>
-
-          <div class="control-block">
-            <label>Espacios Disponibles</label>
-            <div class="badge success">8 espacios</div>
-          </div>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress"><div class="progress-fill" style="width:73%"></div></div>
-          <div class="progress-text">22 / 30</div>
-        </div>
-
-        <div class="zone-actions">
-          <button class="btn ghost">⚙️ Configurar</button>
-          <button class="btn ghost">🔍 Ver Detalles</button>
-          <button class="btn ghost">📑 Generar Reporte</button>
-        </div>
-      </article>
-
+      </section>
     </main>
-
-    <aside class="quick-actions card">
-      <h3>Acciones Rápidas</h3>
-      <div class="quick-grid">
-        <button class="btn">➕ Agregar Nueva Zona</button>
-        <button class="btn">⚙️ Configuraciones del Sistema</button>
-        <button class="btn">📤 Exportar Reporte</button>
-        <button class="btn">🔄 Reiniciar Contadores</button>
-      </div>
-    </aside>
   </div>
 </body>
 </html>

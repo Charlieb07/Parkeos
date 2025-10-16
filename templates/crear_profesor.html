@@ -2,61 +2,169 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8"> 
-  <title>Crear Cuenta</title>
-  <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
-  <link rel="stylesheet" href="../static/css/crear_profesor.css">
+  <title>Crear Cuenta - Profesor</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='imagenes/icono.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/crear_profesor.css') }}">
   <style>
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      position: relative;
-    }
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #5B0A6B, #0A0C72, #190BDA);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    font-size: 20px;
+    position: relative;
+}
 
-    .back-btn {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      background: #2e00ff;
-      color: white;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 30px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-    }
+.back-btn {
+    position: absolute;
+    top: 50px;
+    left: 28%;
+    transform: translateX(-50%);
+    background-color: transparent;
+    color: #ffffff;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    z-index: 1000;
+    transition: color 0.2s;
+}
 
-    .boton {
-      display: block;
-      width: 100%;
-      padding: 10px;
-      background: #2e00ff;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      text-align: center;
-      cursor: pointer;
-      text-decoration: none;
-    }
+.back-btn:hover {
+    color: #fff;
+}
 
-    .boton:hover {
-      background: #2200cc;
-    }
+.back-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.reg-container {
+    text-align: left;
+    padding: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 80px;
+}
+
+.formulario {
+    background-color: #fff;
+    backdrop-filter: blur(18px);
+    border-radius: 25px;
+    padding: 60px;
+    width: 550px;
+    color: #333;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.titulo {
+    font-size: 2.3em;
+    margin: 0 0 20px 0;
+    color: #0A0C72;
+}
+
+.paso {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    color: #64748B;
+}
+
+.progress-bar-container {
+    display: flex;
+    gap: 8px;
+    height: 10px;
+    margin: 20px 0 30px;
+}
+
+.progress-segment {
+    flex: 1;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+}
+
+.progress-segment.filled {
+    background-color: #0A0C72;
+}
+
+.contenedor-doble {
+    display: flex;
+    gap: 25px;
+}
+
+.contenedor-doble .contenedor {
+    flex: 1;
+}
+
+.contenedor {
+    margin-bottom: 20px;
+}
+
+.label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 1.15em;
+}
+
+.input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 1.1em;
+}
+
+.boton {
+    display: inline-block;
+    text-align: center;
+    width: 100%;
+    background-color: #0A0C72;
+    color: #fff;
+    padding: 18px 0;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1.3em;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: #190BDA;
+}
+
+.contenedor-centro {
+    display: flex;
+    justify-content: center;
+}
   </style>
 </head>
 <body>
 
-  <!-- Botón "Atrás" fuera del recuadro -->
-  <a href="/crearcuenta" class="back-btn">Atrás</a>
+  <a href="{{ url_for('auth.crear_cuenta') }}" class="back-btn">
+    <img src="{{ url_for('static', filename='icons/flecha.svg') }}" alt="Atrás"> Atrás
+  </a>
 
   <div class="Sesion"> 
-    <!-- Aquí el formulario apunta a la ruta de Flask -->
     <form action="{{ url_for('auth.crear_profesor') }}" method="POST" class="formulario">
       <h1 class="titulo">Crear Cuenta</h1>
-      <p class="paso">Paso 2 de 3 - Información Personal</p>
+      <p class="paso">Paso 2 de 3 - Información del Profesor</p>
+
+      <div class="progress-bar-container">
+          <div class="progress-segment filled"></div>
+          <div class="progress-segment filled"></div>
+          <div class="progress-segment"></div>
+        </div>
       
       <div class="contenedor">
         <label for="nombre" class="label">Nombre</label>
@@ -69,9 +177,16 @@
       </div>
 
       <div class="contenedor">
-       <label for="correo">Correo institucional</label>
-      <input type="email" id="correo" name="correo" required placeholder="ejemplo@iztapalapa.tecnm.mx" pattern="^[a-zA-Z0-9._%+-]+@iztapalapa\.tecnm\.mx$"
-        title="Debe ser un correo institucional que termine en @iztapalapa.tecnm.mx">
+        <label for="correo" class="label">Correo institucional</label>
+        <input 
+          type="email" 
+          id="correo" 
+          name="correo" 
+          class="input" 
+          placeholder="ejemplo@iztapalapa.tecnm.mx"
+          pattern="^[a-zA-Z0-9._%+-]+@iztapalapa\.tecnm\.mx$"
+          title="Debe ser un correo institucional que termine en @iztapalapa.tecnm.mx"
+          required>
       </div>
 
       <div class="contenedor">
@@ -84,11 +199,11 @@
         <input type="password" id="password" name="password" class="input" required>
       </div>
 
-      <!-- Botón submit en lugar de link -->
       <div class="contenedor">
         <button type="submit" class="boton">Continuar</button>
       </div>
     </form>
   </div>
+
 </body>
 </html>

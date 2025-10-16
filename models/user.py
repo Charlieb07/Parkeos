@@ -12,5 +12,6 @@ class Usuario(db.Model):
     matricula = db.Column(db.Integer, nullable=True)
     pago_activo = db.Column(db.Boolean, default=False)
 
-    vehiculos = db.relationship("Vehiculo", backref="usuario", cascade="all, delete-orphan")
+    estado = db.Column(db.String(20), default='pendiente')
 
+    vehiculos = db.relationship("Vehiculo", backref="usuario", cascade="all, delete-orphan")

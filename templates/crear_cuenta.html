@@ -3,46 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <title>Crear Cuenta - Parkeo's</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/crear_cuenta.css">
-    
 </head>
 <body>
     <div class="reg-container">
-        <a href="/registro" class="back-link"><i class="fas fa-arrow-left"></i> Atrás</a>
-        
+        <a href="/registro" class="back-link">
+            <img src="../static/icons/flecha.svg" alt="Atrás" class="icon-back"> Atrás
+        </a>
+
         <div class="reg-box">
             <h4>Crear Cuenta</h4>
+
+            <p class="pasos">Paso 1 de 3 - Tipo de Cuenta</p>
+            
             <div class="progress-bar-container">
                 <div class="progress-bar" style="width: 33%;"></div>
             </div>
-            <p class="pasos">Paso 1 de 3 - Tipo de Cuenta</p>
-            <p class="instruccion">Selecciona tu rol:</p>
 
-            <form method="POST" action="{{ url_for('auth.select_role') }}">
-                <button type="submit" name="rol" value="alumno" class="role-option">
-                    <i class="fas fa-user-graduate"></i>
+            <span class="instruccion">Selecciona tu rol:</span>
+            <div class="role-selection">
+                <a href="/crearestudiante" class="role-option">
+                    <img src="../static/icons/usuario_negro.svg" alt="Estudiante">
                     <div class="text">
                         <h3>Estudiante</h3>
                         <p>Estudiante inscrito actualmente</p>
                     </div>
-                </button>
+                </a>
 
-                <button type="submit" name="rol" value="profesor" class="role-option">
-                    <i class="fas fa-chalkboard-teacher"></i>
+                <a href="/crearprofesor" class="role-option">
+                    <img src="../static/icons/escudor_negro.svg" alt="Profesor">
                     <div class="text">
                         <h3>Profesor</h3>
                         <p>Miembro del profesorado</p>
                     </div>
-                </button>
+                </a>
 
-                <button type="submit" name="rol" value="visitante" class="role-option">
-                    <i class="fas fa-car"></i>
+                <a href="/crearvisitante" class="role-option">
+                    <img src="../static/icons/carro_negro.svg" alt="Visitante">
                     <div class="text">
                         <h3>Visitante</h3>
                         <p>Acceso temporal al estacionamiento</p>
                     </div>
-                </button>
-            </form>
+                </a>
+            </div>
+
+            <button class="continuar-btn">Continuar</button>
         </div>
     </div>
 </body>

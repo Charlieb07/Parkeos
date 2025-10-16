@@ -22,10 +22,12 @@ def create_app():
         from models.parking import EspacioEstacionamiento
         from models.user import Usuario
         from models.vehiculo import Vehiculo 
+        from routes.admin import admin_bp
 
     # Importa Blueprints después de que db y modelos están listos
     from routes.auth import auth
     app.register_blueprint(auth)
+    app.register_blueprint(admin_bp)
 
     @app.route("/inicio_de_sesion")
     def index():

@@ -5,43 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crear Cuenta - Vehículo</title>
   <link rel="stylesheet" href="../static/css/crearcuentavehiculo.css">
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      position: relative;
-    }
-
-    .back {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      background: #2e00ff;
-      color: white;
-      padding: 10px 20px;
-      border-radius: 30px;
-      font-weight: bold;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .back:hover {
-      background: #2200cc;
-    }
-  </style>
 </head>
 <body>
 
-  <!-- Botón de atrás fuera del card -->
-  <a href="/crearcuenta" class="back">← Atrás</a>
+  <a href="/crearcuenta" class="back-btn">← Atrás</a>
 
   <div class="container">
-    <!-- Card principal -->
     <div class="card">
       <h2>Crear Cuenta</h2>
       <p class="step">Paso 3 de 3 - Detalles del Vehículo</p>
 
-      <!-- Progreso -->
       <div class="progress">
         <div class="bar active"></div>
         <div class="bar active"></div>
@@ -55,12 +28,19 @@
         <label class="label">Tipo de Vehículo</label>
         <div class="vehicle-type">
           <input type="radio" id="moto" name="tipo" value="Motocicleta" required>
-          <label for="moto" class="btn moto">🛵 Motocicleta</label>
+          <label for="moto" class="btn moto">
+            <img src="../static/icons/moto.svg" alt="Motocicleta" style="width:24px; height:24px; margin-right:8px;">
+            Motocicleta
+          </label>
 
           <input type="radio" id="auto" name="tipo" value="Automóvil" required>
-          <label for="auto" class="btn auto">🚗 Automóvil</label>
+          <label for="auto" class="btn auto">
+            <img src="../static/icons/auto.svg" alt="Automóvil" style="width:24px; height:24px; margin-right:8px;">
+            Automóvil
+          </label>
         </div>
 
+        <!-- Campos del vehículo -->
         <label for="marca">Marca</label>
         <input type="text" id="marca" name="marca" required>
 
@@ -80,5 +60,6 @@
       </form>
     </div>
   </div>
+
 </body>
 </html>

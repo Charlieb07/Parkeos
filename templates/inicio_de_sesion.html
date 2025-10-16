@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <title>Iniciar Sesión - Parkeo's</title>
-  <link rel="stylesheet" href="6.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/inicio_de_sesion.css">
 </head>
 <body>
-  <div class="l-container">
-    <div class="logo-container">
-      <i class="fas fa-car"></i>
+  <div class="main-container">
+    <div class="header">
+      <div class="logo">
+        <img src="../static/icons/carro.svg" alt="Icono de carro">
+      </div>
     </div>
+
     <h2>Parkeo's</h2>
     <h3>Gestión de Estacionamiento Escolar</h3>
 
@@ -19,50 +21,83 @@
       <h4>Bienvenido de vuelta</h4>
       <p>Inicia sesión para gestionar tu estacionamiento</p>
 
-    <form action="{{ url_for('auth.login') }}" method="POST">
-  <div class="us-roles">
-    <p>Soy un:</p>
-    <div class="role-options">
-      <label class="role-btn">
-        <input type="radio" name="rol" value="alumno" required>
-        <i class="fas fa-user-graduate"></i> Estudiante
-      </label>
+      <!-- FORMULARIO DE LOGIN -->
+      <form action="{{ url_for('auth.login') }}" method="POST">
 
-      <label class="role-btn">
-        <input type="radio" name="rol" value="profesor">
-        <i class="fas fa-chalkboard-teacher"></i> Profesor
-      </label>
+        <!-- SELECCIÓN DE ROL -->
+        <div class="us-roles">
+          <p>Soy un:</p>
+          <div class="role-options">
+            <a href="#" class="role-btn" data-role="alumno">
+              <img src="../static/icons/usuario_negro.svg" alt="Estudiante" class="role-icon"> Estudiante
+            </a>
+            <a href="#" class="role-btn" data-role="profesor">
+              <img src="../static/icons/escudor_negro.svg" alt="Profesor" class="role-icon"> Profesor
+            </a>
+            <a href="#" class="role-btn" data-role="visitante">
+              <img src="../static/icons/carro_negro.svg" alt="Visitante" class="role-icon"> Visitante
+            </a>
+            <a href="#" class="role-btn" data-role="administrador">
+              <img src="../static/icons/escudor_negro.svg" alt="Administrador" class="role-icon"> Administrador
+            </a>
+          </div>
+        </div>
 
-      <label class="role-btn">
-        <input type="radio" name="rol" value="visitante">
-        <i class="fas fa-user"></i> Visitante
-      </label>
+        <!-- INPUT OCULTO PARA GUARDAR EL ROL SELECCIONADO -->
+        <input type="hidden" name="rol" id="rol" required>
 
-      <label class="role-btn">
-        <input type="radio" name="rol" value="administrador">
-        <i class="fas fa-user-shield"></i> Administrador
-      </label>
+        <!-- CORREO -->
+        <div class="form-group">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" placeholder="Ingresa tu correo electrónico" required>
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="form-group">
+          <label for="contrasenia">Contraseña</label>
+          <input type="password" id="contrasenia" name="contrasenia" placeholder="Ingresa tu contraseña" required>
+        </div>
+
+        <!-- BOTÓN -->
+        <button type="submit" class="btn-send">Iniciar Sesión</button>
+
+        <!-- ENLACE DE REGISTRO -->
+        <div class="register-link">
+          <p>¿No tienes cuenta? <a href="{{ url_for('auth.crear_cuenta') }}">Registrarse</a></p>
+        </div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+          <div class="flash-messages">
+          {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+           {% endfor %}
+           </div>
+            {% endif %}
+            {% endwith %}
+      </form>
     </div>
   </div>
 
-  <div class="form-group">
-    <label for="correo">Correo electrónico</label>
-    <input type="email" id="correo" name="correo" placeholder="Ingresa tu correo electrónico" required>
-  </div>
+  <!-- SCRIPT -->
+  <script>
+    const roleButtons = document.querySelectorAll('.role-btn');
+    const hiddenRoleInput = document.getElementById('rol');
 
-  <div class="form-group">
-    <label for="contrasenia">Contraseña</label>
-    <input type="password" id="contrasenia" name="contrasenia" placeholder="Ingresa tu contraseña" required>
-  </div>
+    roleButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
 
-  <button type="submit" class="btn-send">Iniciar Sesión</button>
+        // Quitar selección previa
+        roleButtons.forEach(b => b.classList.remove('selected'));
 
-  <div class="register-link">
-    <p>¿No tienes cuenta? <a href="{{ url_for('auth.crear_cuenta') }}">Registrarse</a>
-  </div>
-</form>
+        // Marcar actual
+        btn.classList.add('selected');
 
-    </div>
-  </div>
+        // Asignar el rol al input oculto
+        const selectedRole = btn.getAttribute('data-role');
+        hiddenRoleInput.value = selectedRole;
+      });
+    });
+  </script>
 </body>
 </html>

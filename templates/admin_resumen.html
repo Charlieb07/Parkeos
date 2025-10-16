@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Administración - Parkeo’s</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+  }
+
+  body {
+    background: #f8fafc;
+    color: #1e293b;
+    padding: 20px 40px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .header-left h1 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .header-left p {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .header-right img {
+    width: 20px;
+    cursor: pointer;
+  }
+
+  .header-right button {
+    background: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  nav {
+    display: flex;
+    gap: 20px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 25px;
+  }
+
+  nav label {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #334155;
+    transition: 0.2s;
+  }
+
+  nav input[type="radio"] {
+    display: none;
+  }
+
+  nav input[type="radio"]:checked + label {
+    background: #fff;
+    box-shadow: 0 0 0 1px #cbd5e1 inset;
+    font-weight: 600;
+  }
+
+  nav label img {
+    width: 18px;
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .kpi-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .kpi-left p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+
+  .kpi-left h2 {
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .kpi-change {
+    font-size: 13px;
+    color: #22c55e;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .kpi-right {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kpi-right img {
+    width: 26px;
+  }
+
+  .section {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+
+  .section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .section p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+  }
+
+  .resumen-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .subcard {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 15px;
+  }
+
+  .subcard h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .subcard span {
+    font-size: 13px;
+    color: #64748b;
+  }
+    .attention-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .attention-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .attention-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  a.subcard {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+
+  .value {
+    float: right;
+    font-weight: 600;
+  }
+
+  .green { color: #22c55e; }
+  .red { color: #ef4444; }
+  .blue { color: #2563eb; }
+  .yellow { color: #eab308; }
+
+  .activities {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .activities h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .activities p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+  }
+
+  .activity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+
+  .activity-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    background: #1e40af;
+    border-radius: 50%;
+  }
+
+  .status {
+    background: #e2e8f0;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .status.aprobado {
+    background: #1e3a8a;
+    color: white;
+  }
+
+  .status.pendiente {
+    background: #f1f5f9;
+    color: #334155;
+  }
+
+  .activity-time {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .attention-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .attention-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .attention-header .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+  }
+
+  .attention-header .icon img {
+    width: 28px;
+  }
+
+  .attention-header .title {
+    flex: 1;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+
+  .circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 13px;
+    color: #ffffff !important;
+    text-align: center;
+  }
+
+  .red-bg { background-color: #ef4444; }
+  .blue-bg { background-color: #2563eb; }
+  .gray-bg { background-color: #94a3b8; }
+
+  .priority-text {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #64748b;
+    margin-left: 44px;
+  }
+
+  .kpi-card img[src*="reloj_amarillo.svg"] {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .header-right img[src*="ajustes.svg"] {
+    width: 40px !important;
+    height: 40px !important;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>Panel de Administración</h1>
+      <p>Sistema de Gestión Parkeo’s</p>
+    </div>
+    <div class="header-right">
+      <img src="../static/icons/ajustes.svg" alt="config">
+      <button>Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <nav>
+    <input type="radio" id="resumen" name="nav" checked>
+    <label for="resumen"><img src="../static/icons/advertencia.svg"> Resumen</label>
+    <input type="radio" id="usuarios" name="nav">
+    <label for="usuarios"><img src="../static/icons/usuario_negro.svg"> Usuarios</label>
+    <input type="radio" id="vehiculos" name="nav">
+    <label for="vehiculos"><img src="../static/icons/carro_negro.svg"> Vehículos</label>
+    <input type="radio" id="estacionamiento" name="nav">
+    <label for="estacionamiento"><img src="../static/icons/maps_negro.svg"> Estacionamiento</label>
+  </nav>
+
+ <section class="kpis">
+  <div class="kpi-card">
+    <div class="kpi-left">
+      <p>Total de Usuarios</p>
+      <h2>{{ total_usuarios }}</h2>
+    </div>
+    <div class="kpi-right"><img src="../static/icons/usuario_negro.svg"></div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-left">
+      <p>Ocupación del Estacionamiento</p>
+      <h2>{{ porcentaje_ocupacion | round(1) }}%</h2>
+    </div>
+    <div><img src="../static/icons/carro_verde.svg"></div>
+  </div>
+
+      <div class="kpi-card">
+    <div class="kpi-left">
+      <p>Total de Vehículos</p>
+      <h2>{{ total_vehiculos }}</h2>
+    </div>
+    <div><img src="../static/icons/carro_negro.svg"></div>
+  </div>
+
+
+    <div class="kpi-card">
+      <div class="kpi-left">
+        <p>Registros de Hoy</p>
+        <h2>12</h2>
+        <span>Nuevas solicitudes</span>
+      </div>
+      <div><img src="../static/icons/palomita_gris.svg"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2><img src="../static/icons/advertencia.svg" width="18"> Resumen del Sistema</h2>
+    <p>Métricas clave e elementos urgentes que requieren atención</p>
+
+    <div class="resumen-grid">
+      <div>
+        <p>Tendencias de Rendimiento</p>
+        <div class="subcard">
+          <h3>Nuevos Registros <span class="value green">+23%<img src="../static/icons/flecha_curva_verde.svg"></span></h3>
+          <span>vs semana pasada</span>
+        </div>
+        <div class="subcard">
+          <h3>Utilización del Estacionamiento <span class="value blue">84%<img src="../static/icons/menos.svg"></span></h3>
+          <span>actual</span>
+        </div>
+        <div class="subcard">
+          <h3>Tiempo de Aprobación <span class="value red">-15%<img src="../static/icons/flecha_curva_roja.svg"></span></h3>
+          <span>vs mes pasado</span>
+        </div>
+        <div class="subcard">
+          <h3>Satisfacción del Usuario <span class="value blue">4.8/5<img src="../static/icons/flecha_curva_verde.svg"></span></h3>
+          <span>calificación promedio</span>
+        </div>
+      </div>
+
+      <div>
+        <div>
+  <p>Elementos que Requieren Atención</p>
+
+  <a href="{{ url_for('admin.panel_resumen') }}" class="subcard attention-card">
+    <div class="attention-header">
+      <span class="icon"><img src="../static/icons/reloj_amarillo.svg" alt="reloj"></span>
+      <span class="title">Aprobaciones Pendientes</span>
+      <span class="circle red-bg">8</span>
+    </div>
+    <span class="priority-text">prioridad alta</span>
+  </a>
+
+  <a href="/admin/zonas" class="subcard attention-card">
+    <div class="attention-header">
+      <span class="icon"><img src="../static/icons/advertencia_amarillo.svg" alt="advertencia"></span>
+      <span class="title">Zonas Cerca de Capacidad</span>
+      <span class="circle blue-bg">3</span>
+    </div>
+    <span class="priority-text">prioridad media</span>
+  </a>
+
+  <a href="/admin/permisos" class="subcard attention-card">
+    <div class="attention-header">
+      <span class="icon"><img src="../static/icons/tache_rojo.svg" alt="tache"></span>
+      <span class="title">Permisos Vencidos</span>
+      <span class="circle gray-bg">2</span>
+    </div>
+    <span class="priority-text">prioridad baja</span>
+  </a>
+</div>
+  </section>
+
+ <section class="activities">
+  <h2>Actividades Recientes</h2>
+  <p>Últimos registros de usuarios y eventos del sistema</p>
+
+  {% for nombre, rol, pago_activo in actividades %}
+  <div class="activity">
+    <div class="activity-info">
+      <div class="dot"></div>
+      <div>
+        <strong>{{ nombre }}</strong><br>
+        <span> Rol:{{ rol }}</span>
+      </div>
+    </div>
+    <div>
+      <span>{{ pago_activo }}</span>
+      </span>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+</body>
+</html>

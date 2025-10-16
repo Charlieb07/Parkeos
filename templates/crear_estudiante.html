@@ -1,151 +1,146 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crear cuenta - Estudiante</title>
+  <meta charset="UTF-8"> 
+  <title>Crear Cuenta</title>
+  <link rel="icon" type="image/x-icon" href="imagenes/icono.png">
+  <link rel="stylesheet" href="../static/css/crear_profesor.css">
   <style>
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: linear-gradient(180deg, #5a0b84, #2e00ff);
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       position: relative;
+      min-height: 100vh;
+    }
+
+    .progress-bar-container {
+      display: flex;
+      gap: 5px;
+      height: 6px;
+      margin: 10px 0 20px;
+    }
+
+    .progress-segment {
+      flex: 1;
+      background-color: #e0e0e0;
+      border-radius: 3px;
+    }
+
+    .progress-segment.filled {
+      background-color: #0A0C72;
+    }
+
+    .reg-container {
+      text-align: left;
+      padding: 20px;
+      margin-top: 60px;
     }
 
     .back-btn {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      background: #2e00ff;
-      color: white;
-      padding: 10px 20px;
+      top: 45px;
+      left: 27%;
+      transform: translateX(-50%);
+      background: none;
+      color: #ffffff;
       border: none;
-      border-radius: 30px;
-      font-size: 14px;
+      padding: 0;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
       text-decoration: none;
-    }
-
-    .container {
-      position: relative;
-      background: white;
-      border-radius: 40px;
-      padding: 60px;
-      width: 420px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-      text-align: center;
-    }
-
-    h2 {
-      margin: 10;
-      font-size: 40px;
-      color: #333;
-    }
-
-    .step {
-      font-size: 20px;
-      color: #4a73d9;
-      margin-bottom: 15px;
-    }
-
-    .progress {
-      background: #d6d6d6;
-      border-radius: 4px;
-      height: 6px;
-      width: 100%;
-      margin-bottom: 30px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      background: #2e00ff;
-      height: 200%;
-      width: 66%; /* Paso 2 de 3 */
-    }
-
-    label {
-      font-size: 15px;
-      font-weight: bold;
-      display: block;
-      margin-bottom: 4px;
-      color: #333;
-    }
-
-    .input-row {
       display: flex;
-      gap: 15px;
+      align-items: center;
+      gap: 5px;
+      z-index: 1000;
     }
 
-    input {
+    .boton {
+      display: inline-block;
+      text-align: center;
       width: 100%;
-      padding: 10px;
-      border: 2px solid #ccc;
-      border-radius: 6px;
-      font-size: 14px;
-      margin-bottom: 15px;
     }
 
-    .btn {
-      background: #2e00ff;
-      color: white;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 30px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
+    .back-btn img {
+      width: 16px;
+      height: 16px;
+    }
+
+    .contenedor-doble {
+      display: flex;
+      gap: 20px; 
+    }
+
+    .contenedor-doble .contenedor {
+      flex: 1; 
+    }
+
+    .boton {
       display: inline-block;
     }
 
-    .btn:hover {
-      background: #2200cc;
+    .contenedor-centro {
+      display: flex;
+      justify-content: center;
     }
   </style>
 </head>
 <body>
 
-  <!-- Botón "Atrás" fuera del recuadro -->
-  <a href="/crearcuenta" class="back-btn">Atrás</a>
+    <a href="{{ url_for('auth.crear_cuenta') }}" class="back-btn">
+    <img src="{{ url_for('static', filename='icons/flecha.svg') }}" alt="Atrás"> Atrás
+  </a>
 
-  <div class="container">
-    <h2>Crear Cuenta</h2>
-    <div class="step">Paso 2 de 3 - Información Personal</div>
-    <div class="progress">
-      <div class="progress-bar"></div>
-    </div>
+  <div class="Sesion"> 
+    <form action="{{ url_for('auth.crear_estudiante') }}" method="POST" class="formulario">
+      <h1 class="titulo">Crear Cuenta</h1>
+      <p class="paso">Paso 2 de 3 - Información del Estudiante</p>
 
-    <!-- Ahora el formulario envía datos -->
-    <form method="POST" action="{{ url_for('auth.crear_estudiante') }}">
-      <div class="input-row">
-        <div>
-          <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" required>
+        <div class="progress-bar-container">
+          <div class="progress-segment filled"></div>
+          <div class="progress-segment filled"></div>
+          <div class="progress-segment"></div>
         </div>
-        <div>
-          <label for="apellido">Apellido</label>
-          <input type="text" id="apellido" name="apellido" required>
-        </div>
+
+          <div class="contenedor">
+        <label for="nombre" class="label">Nombre</label>
+        <input type="text" id="nombre" name="nombre" class="input" required>
       </div>
 
-      <label for="email">Correo institucional</label>
-      <input type="email" id="email" name="email" required placeholder="ejemplo@iztapalapa.tecnm.mx" pattern="^[a-zA-Z0-9._%+-]+@iztapalapa\.tecnm\.mx$"
-        title="Debe ser un correo institucional que termine en @iztapalapa.tecnm.mx">
+      <div class="contenedor">
+        <label for="apellido" class="label">Apellido</label>
+        <input type="text" id="apellido" name="apellido" class="input" required>
+      </div>
 
-      <label for="matricula">Matricula</label>
-      <input type="number" id="matricula" name="matricula" required>
+      <div class="contenedor">
+        <label for="email" class="label">Correo institucional</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          class="input" 
+          placeholder="ejemplo@iztapalapa.tecnm.mx"
+          pattern="^[a-zA-Z0-9._%+-]+@iztapalapa\.tecnm\.mx$"
+          title="Debe ser un correo institucional que termine en @iztapalapa.tecnm.mx"
+          required>
+      </div>
 
-      <label for="password">Contraseña</label>
-      <input type="password" id="password" name="password" required>
+      <div class="contenedor">
+        <label for="matricula" class="label">Matricula</label>
+        <input type="int" id="matricula" name="matricula" class="input" required>
+      </div>
 
-      <!-- Ahora es botón submit -->
-      <button type="submit" class="btn">Continuar</button>
-    </form>
+      <div class="contenedor">
+        <label for="password" class="label">Contraseña</label>
+        <input type="password" id="password" name="password" class="input" required>
+      </div>
+
+      <div class="contenedor">
+        <button type="submit" class="boton">Continuar</button>
+      </div>
+      </form>
+    </div>
   </div>
+
 </body>
 </html>
