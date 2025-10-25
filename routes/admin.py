@@ -60,3 +60,11 @@ def rechazar_usuario(id):
     db.session.commit()
     flash(f"Usuario {usuario.nombre} ha sido rechazado.", "danger")
     return redirect(url_for('admin.panel_resumen'))
+
+# ----------------- Vehículos-----------------
+
+@admin_bp.route('/vehiculos')
+def vehiculos():
+    # Obtener todos los vehículos registrados
+    vehiculos = Vehiculo.query.all()
+    return render_template('vehiculos.html', vehiculos=vehiculos)

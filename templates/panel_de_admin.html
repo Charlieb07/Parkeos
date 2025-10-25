@@ -176,54 +176,22 @@
       <button>Filtrar</button>
     </div>
 
-    <div class="vehicle">
-      <div class="info">
-        <strong> 
-           ABC-1234</strong><img src="../static/icons/carro_azul.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">
-        Toyota Camry • Juan Pérez
-      </div>
-      <div class="actions">
-        <span class="status activo">activo</span>
-        <a href="/codigoqr">Ver QR</a>
-        <button>Editar</button>
-      </div>
-    </div>
-
-    <div class="vehicle">
-      <div class="info">
-        <strong>XYZ-5678</strong><img src="../static/icons/carro_azul.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">
-        Honda Civic • María García
-      </div>
-      <div class="actions">
-        <span class="status activo">activo</span>
-        <a href="/codigoqr">Ver QR</a>
-        <button>Editar</button>
-      </div>
-    </div>
-
-    <div class="vehicle">
-      <div class="info">
-        <strong>DEF-9012</strong><img src="../static/icons/auto_rosa.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">
-        Yamaha R15 • Carlos López
-      </div>
-      <div class="actions">
-        <span class="status activo">activo</span>
-        <a href="/codigoqr">Ver QR</a>
-        <button>Editar</button>
-      </div>
-    </div>
-
-    <div class="vehicle">
-      <div class="info">
-        <strong>GHI-3456</strong><img src="../static/icons/carro_azul.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">
-        BMW X3 • Ana Rodríguez
-      </div>
-      <div class="actions">
-        <span class="status pendiente">pendiente</span>
-        <a href="/codigoqr">Ver QR</a>
-        <button>Editar</button>
-      </div>
-    </div>
+        {% for vehiculo in vehiculos %}
+<div class="vehicle">
+  <div class="info">
+    <strong>{{ vehiculo.matricula }}</strong>
+    <img src="../static/icons/{{ 'carro_azul.svg' if vehiculo.estado == 'activo' else 'auto_rosa.svg' }}" 
+         alt="Vehículo" 
+         style="width: 40px; vertical-align:middle; margin-right:5px;">
+    {{ vehiculo.marca }} {{ vehiculo.modelo }} • {{ vehiculo.propietario }}
+  </div>
+  <div class="actions">
+    <span class="status {{ vehiculo.estado }}">{{ vehiculo.estado }}</span>
+    <a href="{{ url_for('admin.codigo_qr', id=vehiculo.id_vehiculo) }}">Ver QR</a>
+    <button onclick="window.location.href=''">Editar</button>
+  </div>
+</div>
+{% endfor %}
   </div>
 </body>
 </html>

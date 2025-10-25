@@ -85,12 +85,11 @@ body {
 
 .tabs {
   display: flex;
-  gap: 8px;
-  background: #fff;
-  margin-top: 20px;
-  padding: 6px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    gap: 20px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 25px;
 }
 
 .tabs input[type="radio"] {
@@ -98,20 +97,23 @@ body {
 }
 
 .tab {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #333;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 1em;
-  cursor: pointer;
-  transition: 0.2s;
+   flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #334155;
+    transition: 0.2s;
 }
 
 .tab img {
-  width: 26px;
+  width: 18px;
 }
 
 .tab:hover {
@@ -122,8 +124,9 @@ body {
 #tab2:checked + label[for="tab2"],
 #tab3:checked + label[for="tab3"],
 #tab4:checked + label[for="tab4"] {
-  background: #ebebeb;
-  color: #000000;
+   background: #fff;
+    box-shadow: 0 0 0 1px #cbd5e1 inset;
+    font-weight: 600;
 }
 
 #tab1:checked + label[for="tab1"] img,
