@@ -4,8 +4,36 @@ from sqlalchemy.exc import IntegrityError
 from db_config import db
 from models.user import Usuario
 from models.vehiculo import Vehiculo
+from functools import wraps
+import qrcode
+import io
 
 auth = Blueprint("auth", __name__)
+
+# ----------------- DECORADORES DE SEGURIDAD -----------------
+def login_required(f):
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        if 'usuario_id' not in session:
+            flash("Por favor, inicia sesión para continuar.", "warning")
+            return redirect(url_for('auth.login'))
+        return f(*args, **kwargs)
+    return wrapper
+
+def rol_requerido(*roles):
+    """Permite el acceso solo a ciertos roles (ejemplo: @rol_requerido('alumno', 'profesor'))"""
+    def decorator(f):
+        @wraps(f)
+        def wrapper(*args, **kwargs):
+            if 'usuario_rol' not in session:
+                flash("Por favor, inicia sesión para continuar.", "warning")
+                return redirect(url_for('auth.login'))
+            if session.get('usuario_rol') not in roles:
+                flash("No tienes permiso para acceder a esta página.", "danger")
+                return redirect(url_for('auth.login'))
+            return f(*args, **kwargs)
+        return wrapper
+    return decorator
 
 # ----------------- SELECCIÓN DE ROL -----------------
 @auth.route("/crear_cuenta", methods=["GET"])
@@ -193,11 +221,11 @@ def login():
             if user.rol == "administrador":
                 return redirect(url_for("admin.admin_resumen"))  
             elif user.rol == "profesor":
-                return redirect(url_for("profesor.panel"))  
+                return redirect(url_for("auth.codigo_qr"))  
             elif user.rol == "alumno":
-                return redirect(url_for("alumno.panel"))
+                return redirect(url_for("auth.codigo_qr"))
             elif user.rol == "visitante":
-                return redirect(url_for("visitante.panel"))
+                return redirect(url_for("auth.codigo_qr"))
             else:
                 return redirect(url_for("index"))  
         else:
@@ -212,10 +240,42 @@ def login():
 def registro_enviado():
     return render_template("registroenviado.html")
 
+# ----------------- VER CÓDIGO QR -----------------
+@auth.route('/codigo_qr')
+@login_required
+@rol_requerido('alumno', 'profesor', 'visitante')
+def codigo_qr():
+    usuario = Usuario.query.get(session['usuario_id'])
+    vehiculo = Vehiculo.query.filter_by(id_usuario=usuario.id_usuario).first()
+
+    qr_data = (
+        f"Usuario: {usuario.nombre}\n"
+        f"Tipo: {usuario.rol}\n"
+        f"Vehículo: {vehiculo.marca} {vehiculo.modelo}\n"
+        f"Placa: {vehiculo.placa}\n"
+        f"ID: {vehiculo.id_vehiculo}"
+    )
+
+    qr_img = qrcode.make(qr_data)
+    img_io = io.BytesIO()
+    qr_img.save(img_io, 'PNG')
+    img_io.seek(0)
+
+    import base64
+    qr_base64 = base64.b64encode(img_io.getvalue()).decode('utf-8')
+
+    return render_template('codigo_qr.html', usuario=usuario, vehiculo=vehiculo, qr_image=qr_base64)
 
 # ----------------- LOGOUT -----------------
-@auth.route("/logout")
+@auth.route('/logout', methods=['GET', 'POST'])
 def logout():
     session.clear()
-    flash("Sesión cerrada correctamente", "info")
-    return redirect(url_for("auth.login"))
+    response = redirect(url_for('auth.login'))
+
+    # Evitar que las páginas se guarden en caché
+    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+
+    flash("Sesión cerrada correctamente.", "info")
+    return response

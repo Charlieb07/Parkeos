@@ -360,7 +360,9 @@
     </div>
     <div class="header-right">
       <img src="../static/icons/ajustes.svg" alt="config">
-      <button>Cerrar Sesión</button>
+      <a href="{{ url_for('auth.logout') }}">
+      <button type="button">Cerrar Sesión</button>
+      </a>
     </div>
   </header>
 
@@ -489,6 +491,21 @@
   </div>
   {% endfor %}
 </section>
+
+<script>
+  // Evita que el usuario regrese con la flecha atrás después del logout
+  window.history.pushState(null, "", window.location.href);
+  window.onpopstate = function() {
+      window.history.pushState(null, "", window.location.href);
+  };
+
+  // Si intenta regresar desde caché, redirigir al login
+  window.onpageshow = function(event) {
+      if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+          window.location.href = "{{ url_for('auth.login') }}";
+      }
+  };
+</script>
 
 </body>
 </html>

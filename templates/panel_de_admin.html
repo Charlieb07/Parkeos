@@ -158,8 +158,10 @@
         <h1>Panel de Administración</h1>
         <p>Sistema de Gestión Parkeo's</p>
       </div>
-      <a href="/iniciodesesion"><img src="../static/icons/ajustes.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">Cerrar Sesión</a>
-    </header>
+      <a href="{{ url_for('auth.logout') }}">
+      <button type="button">Cerrar Sesión</button>
+      </a>
+      </header>
 
     <nav>
       <a href="/panelderesumen"><img src="../static/icons/advertencia.svg" alt="Vehículo" style="width: 40pxpx; vertical-align:middle; margin-right:5px;">Resumen</a>
